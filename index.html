@@ -2,10 +2,10 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Portal Koperasi Adaro Karya Mandiri</title>
-  
-  <meta name="theme-color" content="#0052CC">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kopkar AKM — Portal Anggota</title>
+
+  <meta name="theme-color" content="#0A4D8C">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,84 +14,138 @@
 
   <script>
     const manifestData = {
-      "name": "Portal Koperasi Adaro Karya Mandiri",
-      "short_name": "Kopkar AKM",
-      "start_url": ".",
-      "display": "standalone",
-      "background_color": "#f8faff",
-      "theme_color": "#0052CC",
-      "icons": [
-        { "src": "https://i.ibb.co.com/WvTwLMn5/image-1.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-        { "src": "https://i.ibb.co.com/WvTwLMn5/image-1.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+      name: "Portal Anggota Kopkar AKM",
+      short_name: "Kopkar AKM",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#F4F7FA",
+      theme_color: "#0A4D8C",
+      icons: [
+        { src: "https://i.ibb.co.com/WvTwLMn5/image-1.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
+        { src: "https://i.ibb.co.com/WvTwLMn5/image-1.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }
       ]
     };
-    const manifestUrl = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestData));
-    document.write('<link rel="manifest" href="' + manifestUrl + '">');
+    const manifestLink = document.createElement("link");
+    manifestLink.rel = "manifest";
+    manifestLink.href = "data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestData));
+    document.head.appendChild(manifestLink);
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-  
-  <style>
-    body { font-family: 'Inter', sans-serif; background-color: #f8faff; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
-    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-    .font-poppins { font-family: 'Poppins', sans-serif; }
-    
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
-    
-    /* Animation Utilities */
-    @keyframes slideUpFade {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes slideDownFade {
-      from { opacity: 0; transform: translate(-50%, -20px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
-    }
-    .animate-slide-up { animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .animate-toast { animation: slideDownFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Poppins', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
           },
           colors: {
-            "primary": "#0052CC",
-            "primary-dark": "#004eb8",
-            "primary-light": "#e3f2fd",
-            "secondary": "#00b870",
-            "secondary-dark": "#05a655",
-            "secondary-light": "#e8f5e9",
-            "background": "#f8faff",
-            "surface": "#ffffff",
-            "text-main": "#1a1a1a",
-            "text-muted": "#6b7280",
-            "error": "#ef4444",
-            "error-light": "#fef2f2",
-            "warning": "#f97316",
-            "warning-light": "#fff7ed",
-          },
-          boxShadow: {
-            'glow-primary': '0 0 0 4px rgba(0, 82, 204, 0.15)',
-            'glow-secondary': '0 0 0 4px rgba(0, 184, 112, 0.15)',
-            'glow-error': '0 0 0 4px rgba(239, 68, 68, 0.15)',
-            'card': '0 4px 12px rgba(0,0,0,0.05)',
-            'card-hover': '0 8px 24px rgba(0,0,0,0.08)',
+            brand: {
+              950: '#052240',
+              900: '#073461',
+              800: '#0A4D8C',
+              700: '#0E64B4',
+              600: '#1677CF',
+              100: '#E0F0FF',
+              50: '#F0F7FF',
+            },
+            akm: {
+              700: '#047857',
+              600: '#059669',
+              500: '#10B981',
+              400: '#34D399',
+              100: '#D1FAE5',
+              50: '#ECFDF5',
+            },
+            canvas: '#F4F7FA',
+            ink: '#0F172A',
+            muted: '#64748B',
+            line: '#E2E8F0',
           }
         }
       }
-    }
+    };
   </script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F4F7FA;
+      color: #0F172A;
+      overscroll-behavior-y: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .pb-safe { padding-bottom: max(0.65rem, env(safe-area-inset-bottom)); }
+
+    /* Dynamic Fintech Hero Gradient (Biru Korporat -> Emerald Adaro) */
+    .hero-gradient {
+      background-color: #073461;
+      background-image: linear-gradient(135deg, #062A52 0%, #0A549E 52%, #047857 100%);
+    }
+
+    /* Premium Digital Member Card Surface */
+    .member-card-bg {
+      background-color: #062547;
+      background-image:
+        radial-gradient(circle at 92% 14%, rgba(52, 211, 153, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 8% 88%, rgba(56, 189, 248, 0.25) 0%, transparent 50%),
+        linear-gradient(132deg, #052242 0%, #0A4680 56%, #046C4E 100%);
+    }
+
+    /* Subtle metallic diagonal sheen */
+    .card-sheen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(255,255,255,0) 32%, rgba(255,255,255,0.09) 48%, rgba(255,255,255,0) 64%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Subtle topographic pattern layered cleanly via ::before (tidak menimpa gradient) */
+    .topo-overlay {
+      position: relative;
+    }
+    .topo-overlay::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='320' height='220' viewBox='0 0 320 220' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-20 180C40 130 100 190 165 140C230 90 270 130 340 70' stroke='white' stroke-opacity='0.10' stroke-width='1.5'/%3E%3Cpath d='M-20 140C50 90 120 155 185 105C250 55 280 95 340 35' stroke='white' stroke-opacity='0.07' stroke-width='1.5'/%3E%3Cpath d='M-20 215C45 165 110 220 175 170C240 120 285 160 345 105' stroke='white' stroke-opacity='0.06' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .topo-overlay > :not(.absolute) {
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, -14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .animate-fade { animation: fadeUp 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+    .animate-toast { animation: toastIn 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
 
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -100,929 +154,2029 @@
 <body>
   <div id="root"></div>
 
-  <script type="text/babel" data-type="module">
-    const { useState, useEffect, useRef } = React;
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useMemo } = React;
 
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbxBMZ6lVxo7H3B5aRaMO26OoiCGNzbZWXIaQ6fXypq8T25kl_2g-hgtSzy33tutXGJ5/exec"; 
+    // =========================================================================
+    // KONFIGURASI PORTAL
+    // =========================================================================
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbxBMZ6lVxo7H3B5aRaMO26OoiCGNzbZWXIaQ6fXypq8T25kl_2g-hgtSzy33tutXGJ5/exec";
+    const LOGO_URL = "https://i.ibb.co.com/WvTwLMn5/image-1.png";
+    // Opsional: isi nomor WhatsApp Admin Koperasi format 628xxx (kosongkan jika belum ada)
+    const ADMIN_WA_NUMBER = "082152386718";
 
-    // Helper safely converting Google Drive image URLs to raw view links
-    const getSafeImageUrl = (url) => {
-      if (!url) return '';
-      const idMatch = url.match(/id=([^&]+)/);
-      if (idMatch) return 'https://lh3.googleusercontent.com/d/' + idMatch[1];
-      return url;
-    };
+    const BANK_OPTIONS = [
+      "Bank Mandiri",
+      "BRI",
+      "BNI",
+      "BCA",
+      "BSI",
+      "Bank Kalsel",
+      "Bank Jago",
+      "Lainnya"
+    ];
 
-    // Global Toast Notification Component
-    const Toast = ({ message, type }) => {
-      if (!message) return null;
-      
-      const config = {
-        success: { bg: 'bg-secondary', icon: 'check_circle', text: 'text-white' },
-        error: { bg: 'bg-error', icon: 'error', text: 'text-white' },
-        warning: { bg: 'bg-warning', icon: 'warning', text: 'text-white' },
-        info: { bg: 'bg-primary', icon: 'info', text: 'text-white' }
+    const SERVICES = [
+      {
+        id: "pinjaman",
+        category: "finansial",
+        title: "Pinjaman Konsumtif",
+        shortTitle: "Pinjaman",
+        desc: "Pengajuan dana pinjaman anggota dengan bunga ringan dan cicilan fleksibel.",
+        icon: "banknote",
+        url: "https://kopkarakm.github.io/Pinjaman-Konsumtif/",
+        active: true,
+        colorBg: "bg-emerald-50",
+        colorText: "text-emerald-600",
+        colorRing: "group-hover:bg-emerald-600 group-hover:text-white",
+        badge: "Populer"
+      },
+      {
+        id: "penarikan",
+        category: "finansial",
+        title: "Penarikan Sukarela",
+        shortTitle: "Penarikan",
+        desc: "Tarik dana simpanan sukarela langsung ke rekening bank terdaftar Anda.",
+        icon: "arrowDownLeft",
+        url: "https://kopkarakm.github.io/Penarikan-Sukarela-/",
+        active: true,
+        colorBg: "bg-blue-50",
+        colorText: "text-blue-600",
+        colorRing: "group-hover:bg-blue-600 group-hover:text-white"
+      },
+      {
+        id: "tabungan",
+        category: "finansial",
+        title: "Tabungan Berjangka",
+        shortTitle: "Tabungan",
+        desc: "Kelola simpanan sukarela dan perencanaan tabungan berjangka anggota.",
+        icon: "wallet",
+        url: "https://kopkarakm.github.io/Tabungan-Sukarela/",
+        active: true,
+        colorBg: "bg-teal-50",
+        colorText: "text-teal-600",
+        colorRing: "group-hover:bg-teal-600 group-hover:text-white"
+      },
+      {
+        id: "travel",
+        category: "lainnya",
+        title: "Kopkarindo Travel",
+        shortTitle: "Travel",
+        desc: "Pemesanan tiket penerbangan dan paket perjalanan resmi Kopkarindo.",
+        icon: "plane",
+        url: "https://kopkarakm.github.io/Kopkarindo-Travel/",
+        active: true,
+        colorBg: "bg-sky-50",
+        colorText: "text-sky-600",
+        colorRing: "group-hover:bg-sky-600 group-hover:text-white"
+      },
+      {
+        id: "website",
+        category: "lainnya",
+        title: "Website Resmi AKM",
+        shortTitle: "Website",
+        desc: "Pusat informasi regulasi, laporan RAT, dan berita resmi koperasi.",
+        icon: "globe",
+        url: "",
+        active: false,
+        colorBg: "bg-slate-100",
+        colorText: "text-slate-400",
+        colorRing: ""
+      }
+    ];
+
+    // =========================================================================
+    // CRISP SVG ICON LIBRARY
+    // =========================================================================
+    const Icon = ({ name, className = "w-5 h-5", strokeWidth = 1.9 }) => {
+      const paths = {
+        home: <><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></>,
+        grid: <><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></>,
+        user: <><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></>,
+        settings: <><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></>,
+        lock: <><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></>,
+        eye: <><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></>,
+        eyeOff: <><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></>,
+        shield: <><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></>,
+        alert: <><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></>,
+        check: <><polyline points="20 6 9 17 4 12"/></>,
+        checkCircle: <><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></>,
+        x: <><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></>,
+        chevronRight: <><polyline points="9 18 15 12 9 6"/></>,
+        arrowUpRight: <><line x1="7" x2="17" y1="17" y2="7"/><polyline points="7 7 17 7 17 17"/></>,
+        arrowDownLeft: <><line x1="17" x2="7" y1="7" y2="17"/><polyline points="17 17 7 17 7 7"/></>,
+        banknote: <><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></>,
+        wallet: <><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></>,
+        plane: <><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></>,
+        globe: <><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></>,
+        upload: <><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></>,
+        idCard: <><rect width="20" height="14" x="2" y="5" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4M14 14h3"/></>,
+        landmark: <><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></>,
+        key: <><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></>,
+        logout: <><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></>,
+        maximize: <><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></>,
+        help: <><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></>,
+        loader: <><path d="M21 12a9 9 0 1 1-6.219-8.56"/></>,
+        mapPin: <><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></>,
+        edit: <><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></>,
+        sparkles: <><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></>,
       };
-      
-      const current = config[type] || config.info;
 
       return (
-        <div className={`fixed top-4 left-1/2 transform -translate-x-1/2 px-5 py-3 rounded-2xl shadow-xl z-[999] flex items-center gap-3 animate-toast w-[90%] max-w-[400px] ${current.bg} ${current.text}`}>
-          <span className="material-symbols-outlined text-[24px]">{current.icon}</span>
-          <span className="font-sans text-sm font-medium leading-tight">{message}</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>
+          {paths[name] || null}
+        </svg>
+      );
+    };
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    async function apiCall(payload) {
+      const response = await fetch(GAS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return await response.json();
+    }
+
+    function getTimeGreeting() {
+      const h = new Date().getHours();
+      if (h < 11) return "Selamat Pagi";
+      if (h < 15) return "Selamat Siang";
+      if (h < 18) return "Selamat Sore";
+      return "Selamat Malam";
+    }
+
+    function computeProfileCompletion(u) {
+      if (!u) return { percent: 0, missing: [], doneCount: 0, totalCount: 9 };
+      const checks = [
+        { key: "TempatTanggalLahir", label: "TTL", tab: "biodata", ok: Boolean(u.TempatTanggalLahir && u.TempatTanggalLahir.trim()) },
+        { key: "NoKTP", label: "NIK (16 digit)", tab: "biodata", ok: Boolean(u.NoKTP && u.NoKTP.replace(/[^0-9]/g, "").length === 16) },
+        { key: "NoHP", label: "No. HP", tab: "biodata", ok: Boolean(u.NoHP && u.NoHP.replace(/[^0-9]/g, "").length >= 10) },
+        { key: "Email", label: "Email", tab: "biodata", ok: Boolean(u.Email && u.Email.includes("@")) },
+        { key: "Alamat", label: "Alamat", tab: "biodata", ok: Boolean(u.Alamat && u.Alamat.trim().length >= 5) },
+        { key: "NamaBank", label: "Nama Bank", tab: "rekening", ok: Boolean(u.NamaBank && u.NamaBank.trim()) },
+        { key: "NoRekening", label: "No. Rekening", tab: "rekening", ok: Boolean(u.NoRekening && u.NoRekening.replace(/[^0-9]/g, "").length >= 6) },
+        { key: "Foto", label: "Foto Profil", tab: "dokumen", ok: Boolean(u.hasFoto) },
+        { key: "KTP", label: "Foto KTP", tab: "dokumen", ok: Boolean(u.hasKTP) }
+      ];
+      const done = checks.filter(c => c.ok).length;
+      return {
+        percent: Math.round((done / checks.length) * 100),
+        missing: checks.filter(c => !c.ok),
+        doneCount: done,
+        totalCount: checks.length
+      };
+    }
+
+    function maskRekening(rek) {
+      if (!rek) return "Belum diisi";
+      const clean = rek.toString().replace(/\s+/g, "");
+      if (clean.length <= 4) return clean;
+      return "•••• " + clean.slice(-4);
+    }
+
+    // =========================================================================
+    // GLOBAL TOAST
+    // =========================================================================
+    const Toast = ({ toast }) => {
+      if (!toast) return null;
+      const styles = {
+        success: "bg-emerald-700 text-white shadow-emerald-900/20",
+        error: "bg-red-600 text-white shadow-red-900/20",
+        warning: "bg-amber-600 text-white shadow-amber-900/20",
+        info: "bg-brand-900 text-white shadow-brand-950/25"
+      };
+      const iconName = toast.type === "success" ? "checkCircle" : toast.type === "error" || toast.type === "warning" ? "alert" : "shield";
+
+      return (
+        <div className={`fixed top-5 left-1/2 -translate-x-1/2 z-[120] w-[calc(100%-2rem)] max-w-[420px] px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 animate-toast ${styles[toast.type] || styles.info}`}>
+          <Icon name={iconName} className="w-5 h-5 shrink-0" />
+          <p className="text-[13.5px] font-semibold leading-snug">{toast.message}</p>
         </div>
       );
     };
 
-    // Bottom Navigation Component
-    const BottomNav = ({ activeTab, onNavigate }) => {
-      const tabs = [
-        { id: 'home', icon: 'home', label: 'Beranda' },
-        { id: 'services', icon: 'apps', label: 'Layanan' },
-        { id: 'profile', icon: 'person', label: 'Profil' }
-      ];
-
+    // =========================================================================
+    // PREMIUM DIGITAL MEMBER CARD COMPONENT (REUSABLE DI DASHBOARD & MODAL)
+    // =========================================================================
+    const DigitalMemberCard = ({ userData, fotoDataUrl, isLoadingFoto, onExpand, onClickAvatar }) => {
       return (
-        <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe pt-2 bg-surface border-t border-gray-100 shadow-[0_-4px_16px_rgba(0,0,0,0.03)]">
-          {tabs.map((tab) => (
-            <button 
-              key={tab.id} 
-              onClick={() => onNavigate(tab.id === 'home' ? 'dashboard' : tab.id === 'profile' ? 'edit-profile' : tab.id)} 
-              className={`flex flex-col items-center justify-center px-4 py-2 w-full active:scale-95 transition-transform duration-150 ${activeTab === tab.id ? 'text-primary' : 'text-text-muted'}`}
-            >
-              <div className={`px-5 py-1.5 rounded-full transition-colors ${activeTab === tab.id ? 'bg-primary-light/50' : 'bg-transparent'}`}>
-                <span className="material-symbols-outlined text-[26px]" style={activeTab === tab.id ? {fontVariationSettings: "'FILL' 1"} : {}}>{tab.icon}</span>
+        <div className="member-card-bg card-sheen topo-overlay rounded-[22px] p-5 sm:p-6 text-white relative overflow-hidden shadow-lg shadow-brand-950/20 border border-white/15">
+          {/* Top Row: Brand & Status */}
+          <div className="relative z-10 flex items-center justify-between gap-2 mb-5">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-white p-1.5 shadow-sm flex items-center justify-center shrink-0">
+                <img src={LOGO_URL} alt="Logo AKM" className="w-full h-full object-contain" />
               </div>
-              <span className={`text-[11px] mt-1 font-sans ${activeTab === tab.id ? 'font-semibold text-primary' : 'font-medium'}`}>{tab.label}</span>
-            </button>
-          ))}
-          {/* Settings Tab (Placeholder) */}
-          <button className="flex flex-col items-center justify-center px-4 py-2 w-full text-text-muted active:scale-95 transition-transform duration-150">
-            <div className="px-5 py-1.5 rounded-full bg-transparent">
-              <span className="material-symbols-outlined text-[26px]">settings</span>
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-300 leading-none">Koperasi Karyawan</p>
+                <p className="text-[13px] font-bold text-white truncate mt-1 leading-none">Adaro Karya Mandiri</p>
+              </div>
             </div>
-            <span className="text-[11px] mt-1 font-sans font-medium">Pengaturan</span>
-          </button>
-        </nav>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/30 text-[10.5px] font-bold text-emerald-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                AKTIF
+              </span>
+              {onExpand && (
+                <button
+                  onClick={onExpand}
+                  title="Perbesar Kartu"
+                  className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white/90 transition"
+                >
+                  <Icon name="maximize" className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Middle Row: Photo + Member Info */}
+          <div className="relative z-10 flex items-center gap-4 my-4">
+            <button
+              type="button"
+              onClick={onClickAvatar}
+              className="w-[66px] h-[66px] sm:w-[72px] sm:h-[72px] rounded-2xl bg-white/15 border-2 border-white/30 overflow-hidden flex items-center justify-center shrink-0 shadow-md hover:scale-[1.03] transition"
+              title="Ubah foto profil"
+            >
+              {isLoadingFoto ? (
+                <div className="w-full h-full bg-white/20 animate-pulse"></div>
+              ) : fotoDataUrl ? (
+                <img src={fotoDataUrl} alt="Foto Profil" className="w-full h-full object-cover" />
+              ) : (
+                <Icon name="user" className="w-8 h-8 text-white/75" />
+              )}
+            </button>
+
+            <div className="min-w-0 flex-1">
+              <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-sky-200/90">Anggota Resmi</p>
+              <h2 className="text-[18px] sm:text-[20px] font-extrabold tracking-tight leading-snug truncate mt-0.5">
+                {userData?.Nama || "-"}
+              </h2>
+              <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                <span className="font-mono text-[13px] font-semibold bg-white/15 px-2.5 py-0.5 rounded-md border border-white/15 tabular-nums">
+                  {userData?.NoAnggota || "-"}
+                </span>
+                {userData?.Site && (
+                  <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-emerald-200">
+                    <Icon name="mapPin" className="w-3 h-3" />
+                    {userData.Site}
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Strip */}
+          <div className="relative z-10 pt-3.5 mt-4 border-t border-white/15 flex items-center justify-between gap-3 text-[12px]">
+            <div className="min-w-0">
+              <span className="text-[10px] uppercase tracking-wider text-sky-200/80 block">Rekening Pencairan</span>
+              <span className="font-semibold text-white truncate block mt-0.5">
+                {userData?.NamaBank ? (
+                  <>
+                    {userData.NamaBank}{" "}
+                    <span className="font-mono text-emerald-200 tabular-nums">{maskRekening(userData.NoRekening)}</span>
+                  </>
+                ) : (
+                  <span className="text-white/70 font-normal">Belum dilengkapi</span>
+                )}
+              </span>
+            </div>
+            <div className="text-right shrink-0">
+              <span className="text-[10px] uppercase tracking-wider text-sky-200/80 block">Dokumen KTP</span>
+              <span className={`inline-flex items-center gap-1 font-semibold mt-0.5 ${userData?.hasKTP ? "text-emerald-300" : "text-amber-200"}`}>
+                <Icon name={userData?.hasKTP ? "checkCircle" : "alert"} className="w-3.5 h-3.5" />
+                {userData?.hasKTP ? "Terverifikasi" : "Belum Unggah"}
+              </span>
+            </div>
+          </div>
+        </div>
       );
     };
 
+    // =========================================================================
+    // LOGIN SCREEN — RESPONSIVE SPLIT-SCREEN (DESKTOP) + CURVED FINTECH HERO (MOBILE)
+    // =========================================================================
     const LoginScreen = ({ onLoginSuccess, showToast }) => {
-      const [nama, setNama] = useState('');
-      const [password, setPassword] = useState('');
-      const [showPassword, setShowPassword] = useState(false);
+      const [username, setUsername] = useState("");
+      const [password, setPassword] = useState("");
+      const [showPwd, setShowPwd] = useState(false);
       const [isLoading, setIsLoading] = useState(false);
+      const [inlineError, setInlineError] = useState("");
+      const [showHelp, setShowHelp] = useState(false);
 
-      const handleLogin = async (e) => {
+      const handleSubmit = async (e) => {
         e.preventDefault();
-        const cleanNama = nama.trim();
-        const cleanPassword = password.trim();
+        setInlineError("");
+        const cleanUser = username.trim();
+        const cleanPass = password.trim();
 
-        if (!cleanNama || !cleanPassword) {
-           showToast('Mohon isi nama pengguna dan kata sandi.', 'warning');
-           return;
+        if (!cleanUser || !cleanPass) {
+          setInlineError("Mohon isi Nomor Anggota / Nama Lengkap dan Kata Sandi.");
+          return;
         }
-        
-        setIsLoading(true);
 
+        setIsLoading(true);
         try {
-          const response = await fetch(GAS_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'login', nama: cleanNama, password: cleanPassword })
+          const result = await apiCall({
+            action: "login",
+            nama: cleanUser,
+            password: cleanPass
           });
-          
-          const result = await response.json();
-          
-          if (result.status === 'success') {
-            showToast(`Selamat datang kembali, ${result.data.Nama.split(' ')[0]}!`, 'success');
-            // Simpan password dalam sesi terenkripsi sementara untuk otentikasi update profile
-            onLoginSuccess({ ...result.data, _sessionPassword: cleanPassword });
+
+          if (result.status === "success") {
+            showToast(`Selamat datang kembali, ${result.data.Nama.split(" ")[0]}!`, "success");
+            onLoginSuccess({
+              token: result.token,
+              mustChangePassword: Boolean(result.mustChangePassword),
+              userData: result.data
+            });
           } else {
-            showToast(result.message || 'Nama/No Anggota atau Kata Sandi salah.', 'error');
+            setInlineError(result.message || "Nama / No. Anggota atau Kata Sandi tidak cocok.");
           }
         } catch (err) {
-          showToast('Koneksi gagal. Periksa jaringan internet Anda.', 'error');
+          setInlineError("Gagal terhubung ke server. Periksa jaringan internet Anda.");
         } finally {
           setIsLoading(false);
         }
       };
 
       return (
-        <div className="min-h-screen flex flex-col justify-center items-center px-6 w-full bg-background animate-slide-up">
-          <main className="w-full max-w-[400px] flex flex-col gap-8 z-10">
-            
-            {/* Header Branding */}
-            <header className="flex flex-col items-center text-center">
-              <div className="w-28 h-28 flex items-center justify-center mb-6 bg-surface shadow-card rounded-full p-2 border border-gray-100">
-                <img src="https://i.ibb.co.com/WvTwLMn5/image-1.png" alt="Logo" className="w-full h-full object-contain" />
-              </div>
-              <h1 className="text-3xl font-display font-bold text-text-main mb-2 tracking-tight">Portal Koperasi AKM</h1>
-              <p className="text-sm font-sans text-text-muted">Kelola data keanggotaan dan akses layanan finansial dengan mudah & aman.</p>
-            </header>
+        <div className="min-h-screen w-full bg-canvas flex flex-col lg:flex-row">
+          {/* LEFT / TOP BRAND HERO PANEL */}
+          <div className="hero-gradient topo-overlay text-white relative overflow-hidden lg:w-[52%] lg:min-h-screen flex flex-col justify-between px-6 pt-8 pb-20 lg:p-12 xl:p-16">
+            {/* Decorative soft orbs */}
+            <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none"></div>
+            <div className="absolute -bottom-28 -left-20 w-80 h-80 rounded-full bg-sky-400/20 blur-3xl pointer-events-none"></div>
 
-            {/* Login Card */}
-            <section className="bg-surface rounded-3xl shadow-card p-6 border border-gray-100">
-              <form className="flex flex-col gap-5" onSubmit={handleLogin}>
-                
-                {/* Username Input */}
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-[13px] font-sans font-semibold text-text-main">Nama / No. Anggota</label>
-                  <div className="relative flex items-center group">
-                    <span className="material-symbols-outlined absolute left-3.5 text-text-muted group-focus-within:text-primary transition-colors text-[22px]">person</span>
-                    <input 
-                      value={nama} 
-                      onChange={(e)=>setNama(e.target.value)} 
-                      className="w-full h-12 pl-11 pr-4 bg-background rounded-xl border border-gray-200 text-text-main text-sm font-sans focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none" 
-                      placeholder="Masukkan Nama atau No. Anggota" 
-                      required 
-                      type="text" 
+            {/* Brand Mark */}
+            <div className="relative z-10 flex items-center gap-3.5">
+              <div className="w-12 h-12 rounded-2xl bg-white p-2 shadow-lg flex items-center justify-center shrink-0">
+                <img src={LOGO_URL} alt="Logo Kopkar AKM" className="w-full h-full object-contain" />
+              </div>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-300">Koperasi Karyawan</p>
+                <p className="text-[17px] font-extrabold leading-tight tracking-tight">Adaro Karya Mandiri</p>
+              </div>
+            </div>
+
+            {/* Main Copy & Visual Preview */}
+            <div className="relative z-10 mt-8 lg:my-auto max-w-[500px]">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11.5px] font-semibold text-emerald-200 mb-4">
+                <Icon name="shield" className="w-3.5 h-3.5" />
+                Portal Digital Terproteksi
+              </span>
+              <h1 className="text-[26px] sm:text-[32px] lg:text-[40px] font-extrabold leading-[1.15] tracking-tight">
+                Layanan Koperasi dalam Satu Genggaman.
+              </h1>
+              <p className="text-[14px] sm:text-[15px] text-sky-100/90 mt-3 leading-relaxed">
+                Akses Kartu Anggota Digital, pembaruan data & rekening pencairan, serta layanan pinjaman, tabungan, hingga perjalanan dinas Kopkarindo.
+              </p>
+
+              {/* Desktop Highlights */}
+              <div className="hidden lg:grid grid-cols-3 gap-3 mt-8">
+                {[
+                  { icon: "banknote", title: "Layanan Cepat", desc: "Pinjaman, Tabungan & Travel" },
+                  { icon: "idCard", title: "Kartu Digital", desc: "Identitas resmi anggota AKM" },
+                  { icon: "lock", title: "Data Privat", desc: "KTP & sandi terenkripsi aman" }
+                ].map((item, idx) => (
+                  <div key={idx} className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5">
+                    <div className="w-8 h-8 rounded-xl bg-emerald-400/20 text-emerald-200 flex items-center justify-center mb-2.5">
+                      <Icon name={item.icon} className="w-4 h-4" />
+                    </div>
+                    <p className="text-[13px] font-bold text-white">{item.title}</p>
+                    <p className="text-[11.5px] text-sky-100/80 mt-0.5 leading-snug">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Footer Note (Desktop) */}
+            <p className="hidden lg:block relative z-10 text-[12px] text-sky-200/75">
+              © {new Date().getFullYear()} Koperasi Karyawan Adaro Karya Mandiri • Seluruh unit site
+            </p>
+          </div>
+
+          {/* RIGHT / BOTTOM LOGIN FORM PANEL */}
+          <div className="flex-1 flex flex-col justify-center items-center px-5 -mt-12 lg:mt-0 pb-10 lg:p-12 relative z-20">
+            <div className="w-full max-w-[420px] bg-white rounded-3xl lg:rounded-3xl shadow-xl shadow-brand-950/5 border border-line/80 p-6 sm:p-8 animate-fade">
+              <div className="mb-6">
+                <h2 className="text-[22px] font-extrabold text-ink tracking-tight">Masuk ke Akun Anda</h2>
+                <p className="text-[13.5px] text-muted mt-1">
+                  Gunakan <strong>Nomor Anggota</strong> atau <strong>Nama Lengkap</strong> terdaftar.
+                </p>
+              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {inlineError && (
+                  <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 flex items-start gap-2.5 text-[13px] font-medium leading-snug">
+                    <Icon name="alert" className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                    <span>{inlineError}</span>
+                  </div>
+                )}
+
+                <div>
+                  <label className="block text-[13px] font-bold text-ink mb-1.5">
+                    No. Anggota / Nama Lengkap
+                  </label>
+                  <div className="relative">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                      <Icon name="user" className="w-[18px] h-[18px]" />
+                    </span>
+                    <input
+                      type="text"
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                      placeholder="Contoh: 41481 atau Nama Lengkap"
+                      autoComplete="username"
+                      className="w-full h-12 pl-11 pr-4 bg-canvas rounded-xl border border-line text-[14px] text-ink placeholder:text-slate-400 focus:bg-white focus:border-brand-700 focus:ring-4 focus:ring-brand-700/10 outline-none transition"
+                      required
                     />
                   </div>
                 </div>
 
-                {/* Password Input */}
-                <div className="flex flex-col gap-1.5">
-                  <div className="flex justify-between items-center">
-                    <label className="text-[13px] font-sans font-semibold text-text-main">Kata Sandi</label>
-                  </div>
-                  <div className="relative flex items-center group">
-                    <span className="material-symbols-outlined absolute left-3.5 text-text-muted group-focus-within:text-primary transition-colors text-[22px]">lock</span>
-                    <input 
-                      value={password} 
-                      onChange={(e)=>setPassword(e.target.value)} 
-                      className="w-full h-12 pl-11 pr-12 bg-background rounded-xl border border-gray-200 text-text-main text-sm font-sans focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none" 
-                      placeholder="Masukkan Kata Sandi" 
-                      required 
-                      type={showPassword ? "text" : "password"} 
+                <div>
+                  <label className="block text-[13px] font-bold text-ink mb-1.5">
+                    Kata Sandi
+                  </label>
+                  <div className="relative">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                      <Icon name="lock" className="w-[18px] h-[18px]" />
+                    </span>
+                    <input
+                      type={showPwd ? "text" : "password"}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Masukkan kata sandi"
+                      autoComplete="current-password"
+                      className="w-full h-12 pl-11 pr-12 bg-canvas rounded-xl border border-line text-[14px] text-ink placeholder:text-slate-400 focus:bg-white focus:border-brand-700 focus:ring-4 focus:ring-brand-700/10 outline-none transition"
+                      required
                     />
-                    <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3.5 text-text-muted active:scale-95 transition-transform p-1 flex items-center justify-center">
-                        <span className="material-symbols-outlined text-[20px]">{showPassword ? 'visibility_off' : 'visibility'}</span>
+                    <button
+                      type="button"
+                      onClick={() => setShowPwd(!showPwd)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-ink rounded-lg transition"
+                    >
+                      <Icon name={showPwd ? "eyeOff" : "eye"} className="w-[18px] h-[18px]" />
                     </button>
                   </div>
                 </div>
 
-                {/* Helper Banner */}
-                <div className="bg-primary-light/40 border border-primary-light p-3.5 rounded-xl flex items-start gap-3 mt-1">
-                  <span className="material-symbols-outlined text-primary text-[20px] shrink-0">verified_user</span>
-                  <p className="text-[12px] font-sans leading-relaxed text-text-main">
-                    Masuk menggunakan <strong>Nama Lengkap</strong> atau <strong>Nomor Anggota</strong> yang terdaftar di pusat.
-                  </p>
-                </div>
-
-                {/* Submit Button */}
-                <button disabled={isLoading} className={`w-full h-12 mt-2 bg-primary text-white font-display font-semibold text-sm rounded-xl shadow-[0_4px_12px_rgba(0,82,204,0.25)] active:scale-95 active:shadow-inner transition-all flex items-center justify-center gap-2 ${isLoading ? 'opacity-80' : ''}`} type="submit">
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="w-full h-12 mt-2 hero-gradient hover:brightness-110 active:scale-[0.99] disabled:opacity-70 text-white text-[14.5px] font-bold rounded-xl shadow-md shadow-brand-800/20 transition flex items-center justify-center gap-2"
+                >
                   {isLoading ? (
-                      <><span className="material-symbols-outlined animate-spin text-[20px]">progress_activity</span> Memproses...</>
+                    <>
+                      <Icon name="loader" className="w-4 h-4 animate-spin" />
+                      <span>Memverifikasi Akun...</span>
+                    </>
                   ) : (
-                      <><span className="material-symbols-outlined text-[20px]">login</span> Masuk ke Portal</>
+                    <span>Masuk Portal</span>
                   )}
                 </button>
               </form>
-            </section>
-            
-            <footer className="text-center mt-2">
-                <p className="text-[13px] font-sans text-text-muted">Kendala login? <a href="#" className="font-semibold text-primary">Hubungi Pengurus / Admin</a></p>
-            </footer>
-          </main>
-        </div>
-      );
-    };
 
-    const DashboardScreen = ({ onNavigate, userData }) => {
-      return (
-        <div className="bg-background min-h-screen flex flex-col w-full pb-24 animate-slide-up">
-          
-          {/* Header Klasik Sesuai Gambar */}
-          <header className="flex items-center gap-3 w-full px-5 py-3 sticky top-0 z-50 bg-surface border-b border-gray-200">
-            <div className="w-10 h-10 rounded-full bg-[#001e40] flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-white text-[24px]">person</span>
-            </div>
-            <div className="flex flex-col">
-              <h1 className="text-[16px] font-bold text-[#001e40] font-display leading-tight">Adaro Karya Mandiri</h1>
-              <p className="text-[13px] font-sans text-text-muted mt-0.5">Halo, {userData?.Nama ? userData.Nama.split(' ')[0] : 'Anggota'}</p>
-            </div>
-          </header>
-
-          <main className="flex-grow px-5 pt-6 max-w-screen-xl mx-auto w-full flex flex-col items-center gap-8">
-            
-            {/* ID Card dengan Background Motif Sesuai Gambar */}
-            <section 
-              className="rounded-[20px] text-white shadow-xl relative overflow-hidden bg-cover bg-top flex flex-col items-center w-full max-w-[320px] aspect-[2/3.1]"
-              style={{ backgroundImage: "url('https://i.ibb.co.com/8LnVP8vp/1.png')" }}
-            >
-              {/* Gradient overlay agar teks di bawah tetap terbaca */}
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#001e40]/60 to-[#001e40]/95 z-0"></div>
-
-              {/* Area Foto Profil */}
-              <div className="relative z-10 w-[110px] h-[110px] mt-[145px] bg-white rounded-full overflow-hidden shrink-0 flex items-center justify-center shadow-lg">
-                {userData?.Foto ? (
-                  <img src={getSafeImageUrl(userData.Foto)} alt="Foto Profil" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-                ) : (
-                  <span className="material-symbols-outlined text-[60px] text-gray-500">person</span>
-                )}
-              </div>
-
-              {/* Data Karyawan */}
-              <div className="mt-auto relative z-10 flex flex-col w-full px-5 pb-6 text-center">
-                <div className="mb-3">
-                  <h3 className="font-display font-bold text-[10px] tracking-widest text-[#8bf6a1] uppercase mb-1 drop-shadow-md">KOPERASI KARYAWAN</h3>
-                  <h2 className="font-display font-bold text-[18px] leading-tight drop-shadow-md">Adaro Karya Mandiri</h2>
-                </div>
-
-                <div className="mb-3">
-                  <p className="text-[10px] font-sans font-bold text-[#a7c8ff] uppercase tracking-wider mb-1 drop-shadow-md">NAMA LENGKAP</p>
-                  <p className="font-display font-bold text-xl leading-tight truncate drop-shadow-md">{userData?.Nama || 'Nama Belum Diisi'}</p>
-                </div>
-                
-                {/* Garis Pemisah */}
-                <div className="w-full h-[1px] bg-white/20 my-2"></div>
-                
-                <div className="flex justify-between gap-2">
-                  <div className="flex-1 text-center">
-                    <p className="text-[10px] font-sans font-bold text-[#a7c8ff] uppercase tracking-wider mb-1 drop-shadow-md">NO. ANGGOTA</p>
-                    <p className="font-display font-bold text-[15px] drop-shadow-md">{userData?.NoAnggota || '-'}</p>
-                  </div>
-                  <div className="w-[1px] bg-white/20"></div>
-                  <div className="flex-1 text-center">
-                    <p className="text-[10px] font-sans font-bold text-[#a7c8ff] uppercase tracking-wider mb-1 drop-shadow-md">SITE</p>
-                    <p className="font-display font-bold text-[15px] drop-shadow-md">{userData?.Site || '-'}</p>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Quick Actions (2 Tombol sesuai layout asli) */}
-            <div className="grid grid-cols-2 gap-4 w-full max-w-[320px]">
-              
-              {/* Tombol Update Profil */}
-              <button onClick={() => onNavigate('edit-profile')} className="flex flex-col items-center justify-center gap-3 p-4 bg-white rounded-[16px] border border-gray-200 shadow-[0_4px_12px_rgba(0,0,0,0.05)] active:scale-95 transition-transform">
-                <div className="w-[50px] h-[50px] rounded-full bg-[#eef2ff] flex items-center justify-center text-[#001e40]">
-                  <span className="material-symbols-outlined text-[26px]">edit_square</span>
-                </div>
-                <span className="text-[14px] font-display font-bold text-[#001e40]">Update Profil</span>
-              </button>
-              
-              {/* Tombol Layanan */}
-              <button onClick={() => onNavigate('services')} className="flex flex-col items-center justify-center gap-3 p-4 bg-[#8bf6a1] rounded-[16px] shadow-[0_4px_12px_rgba(139,246,161,0.3)] active:scale-95 transition-transform">
-                <div className="w-[50px] h-[50px] rounded-full bg-[#007234]/15 flex items-center justify-center text-[#007234]">
-                  <span className="material-symbols-outlined text-[26px]">apps</span>
-                </div>
-                <span className="text-[14px] font-display font-bold text-[#007234]">Layanan</span>
-              </button>
-
-            </div>
-          </main>
-          <BottomNav activeTab="home" onNavigate={onNavigate} />
-        </div>
-      );
-    };
-
-    const ServicesScreen = ({ onNavigate }) => {
-      const servicesFinansial = [
-        { id: 1, title: 'Pinjaman Konsumtif', desc: 'Pinjam dana dengan bunga terjangkau & cicilan fleksibel.', icon: 'payments', url: 'https://kopkarakm.github.io/Pinjaman-Konsumtif/', active: true },
-        { id: 2, title: 'Penarikan Sukarela', desc: 'Tarik dana simpanan sukarela Anda kapan saja dengan mudah.', icon: 'volunteer_activism', url: 'https://kopkarakm.github.io/Penarikan-Sukarela-/', active: true },
-        { id: 3, title: 'Tabungan Berjangka', desc: 'Simpanan sukarela dan berjangka untuk masa depan.', icon: 'account_balance_wallet', url: 'https://kopkarakm.github.io/Tabungan-Sukarela/', active: true },
-      ];
-
-      const servicesLainnya = [
-        { id: 4, title: 'Tour & Travel', desc: 'Pemesanan tiket penerbangan dan paket wisata Kopkarindo.', icon: 'flight_takeoff', url: 'https://kopkarakm.github.io/Kopkarindo-Travel/', active: true },
-        { id: 5, title: 'Website Kopkar AKM', desc: 'Platform informasi lengkap seputar regulasi koperasi.', icon: 'language', url: '', active: false }
-      ];
-
-      const ServiceCard = ({ srv }) => (
-        <div className={`bg-surface border ${srv.active ? 'border-gray-100 shadow-card' : 'border-gray-200 shadow-none'} p-4 rounded-2xl flex flex-col h-full relative overflow-hidden`}>
-          <div className="flex items-start gap-4 mb-4 z-10">
-            <div className={`w-12 h-12 shrink-0 rounded-full flex items-center justify-center shadow-sm ${srv.active ? 'bg-gradient-to-br from-primary-light to-white text-primary border border-primary-light' : 'bg-gray-100 text-gray-400'}`}>
-              <span className="material-symbols-outlined text-[26px]">{srv.icon}</span>
-            </div>
-            <div>
-              <h4 className={`font-display font-semibold text-[15px] leading-snug mb-1 ${srv.active ? 'text-text-main' : 'text-gray-500'}`}>{srv.title}</h4>
-              <p className="text-[12px] font-sans text-text-muted leading-relaxed">{srv.desc}</p>
-            </div>
-          </div>
-          <div className="mt-auto pt-4 border-t border-gray-100 z-10">
-            {srv.active ? (
-              <a href={srv.url} target="_blank" rel="noopener noreferrer" className="w-full h-11 rounded-xl bg-transparent border-2 border-primary text-primary font-sans font-semibold text-[13px] flex items-center justify-center gap-2 active:bg-primary-light transition-colors">
-                Buka Layanan <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-              </a>
-            ) : (
-              <button disabled className="w-full h-11 rounded-xl bg-gray-100 text-gray-400 font-sans font-semibold text-[13px] flex items-center justify-center gap-2">
-                <span className="material-symbols-outlined text-[18px]">lock</span> Segera Hadir
-              </button>
-            )}
-          </div>
-        </div>
-      );
-
-      return (
-        <div className="bg-background min-h-screen pb-28 w-full animate-slide-up">
-          <header className="bg-surface border-b border-gray-200 flex items-center justify-center w-full px-5 py-4 sticky top-0 z-40">
-            <h1 className="text-[18px] font-display font-bold text-text-main">Layanan Koperasi</h1>
-          </header>
-          
-          <main className="max-w-xl mx-auto px-5 pt-6 flex flex-col gap-8">
-            <section>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-1 h-6 bg-secondary rounded-full"></div>
-                <h2 className="text-[15px] font-display font-bold text-text-main uppercase tracking-wide">Kategori Finansial</h2>
-              </div>
-              <div className="flex flex-col gap-4">
-                {servicesFinansial.map(srv => <ServiceCard key={srv.id} srv={srv} />)}
-              </div>
-            </section>
-
-            <section>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-1 h-6 bg-primary rounded-full"></div>
-                <h2 className="text-[15px] font-display font-bold text-text-main uppercase tracking-wide">Layanan Lainnya</h2>
-              </div>
-              <div className="flex flex-col gap-4">
-                {servicesLainnya.map(srv => <ServiceCard key={srv.id} srv={srv} />)}
-              </div>
-            </section>
-          </main>
-          <BottomNav activeTab="services" onNavigate={onNavigate} />
-        </div>
-      );
-    };
-
-    const InputField = ({ label, icon, helper, isReadOnly, lockBadge, ...props }) => (
-      <div className="flex flex-col gap-1.5">
-          <div className="flex justify-between items-center">
-            <label className="text-[13px] font-sans font-semibold text-text-main flex items-center gap-1.5">
-              {label}
-              {lockBadge && (
-                <span className="text-[10px] font-medium bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full flex items-center gap-0.5">
-                  <span className="material-symbols-outlined text-[12px]">lock</span> {lockBadge}
+              <div className="mt-5 pt-4 border-t border-line flex items-center justify-between text-[12.5px]">
+                <span className="text-muted inline-flex items-center gap-1.5">
+                  <Icon name="shield" className="w-4 h-4 text-emerald-600" />
+                  Sesi aman 30 menit
                 </span>
+                <button
+                  type="button"
+                  onClick={() => setShowHelp(!showHelp)}
+                  className="font-bold text-brand-800 hover:text-brand-700 hover:underline"
+                >
+                  Lupa sandi?
+                </button>
+              </div>
+
+              {showHelp && (
+                <div className="mt-3 bg-brand-50 border border-brand-100 rounded-xl p-3.5 text-[12.5px] text-brand-950 leading-relaxed animate-fade">
+                  Hubungi <strong>Pengurus / Admin Kopkar AKM</strong> dengan menyebutkan <strong>Nomor Anggota</strong> Anda untuk reset sandi sementara.
+                  {ADMIN_WA_NUMBER && (
+                    <a
+                      href={`https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent("Halo Admin Kopkar AKM, saya butuh bantuan reset sandi portal anggota.")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 mt-2 text-emerald-700 font-bold hover:underline"
+                    >
+                      Hubungi via WhatsApp <Icon name="arrowUpRight" className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
               )}
-            </label>
+            </div>
+
+            <p className="lg:hidden text-center text-[11.5px] text-muted mt-6">
+              © {new Date().getFullYear()} Koperasi Karyawan Adaro Karya Mandiri
+            </p>
           </div>
-          <div className="relative flex items-center group">
-              {icon && <span className={`material-symbols-outlined absolute left-3.5 ${isReadOnly ? 'text-gray-400' : 'text-text-muted group-focus-within:text-primary'} transition-colors text-[20px]`}>{icon}</span>}
-              <input 
-                  {...props} 
-                  readOnly={isReadOnly}
-                  className={`w-full h-12 ${icon ? 'pl-11' : 'pl-4'} pr-4 ${isReadOnly ? 'bg-gray-100/80 text-gray-500 cursor-not-allowed border-gray-200' : 'bg-background text-text-main border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/10'} rounded-xl border text-[14px] font-sans transition-all outline-none`} 
-              />
+        </div>
+      );
+    };
+
+    // =========================================================================
+    // DESKTOP SIDEBAR + MOBILE BOTTOM NAV
+    // =========================================================================
+    const NAV_ITEMS = [
+      { id: "dashboard", label: "Beranda", icon: "home" },
+      { id: "services", label: "Layanan", icon: "grid" },
+      { id: "profile", label: "Profil & Dokumen", shortLabel: "Profil", icon: "user" },
+      { id: "settings", label: "Pengaturan", icon: "settings" }
+    ];
+
+    const DesktopSidebar = ({ activeScreen, onNavigate, userData, fotoDataUrl, onLogout }) => (
+      <aside className="hidden lg:flex lg:flex-col lg:w-[264px] lg:fixed lg:inset-y-0 lg:left-0 bg-white border-r border-line z-40">
+        {/* Brand Header */}
+        <div className="px-6 py-5 border-b border-line flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-brand-50 border border-brand-100 p-1.5 flex items-center justify-center shrink-0">
+            <img src={LOGO_URL} alt="Logo AKM" className="w-full h-full object-contain" />
           </div>
-          {helper && <span className="text-[11px] font-sans text-text-muted">{helper}</span>}
-      </div>
+          <div className="min-w-0">
+            <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-emerald-600 leading-none">Kopkar AKM</p>
+            <p className="text-[15px] font-extrabold text-brand-950 truncate mt-1 leading-none">Portal Anggota</p>
+          </div>
+        </div>
+
+        {/* Navigation Links */}
+        <nav className="flex-1 px-4 py-5 space-y-1.5 overflow-y-auto">
+          {NAV_ITEMS.map((item) => {
+            const active = activeScreen === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => onNavigate(item.id)}
+                className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-[14px] font-semibold transition-all ${
+                  active
+                    ? "bg-brand-50 text-brand-800 shadow-sm shadow-brand-900/5 border border-brand-100"
+                    : "text-muted hover:bg-canvas hover:text-ink"
+                }`}
+              >
+                <span className={`w-8 h-8 rounded-lg flex items-center justify-center transition ${active ? "bg-brand-800 text-white" : "bg-canvas text-muted"}`}>
+                  <Icon name={item.icon} className="w-[17px] h-[17px]" />
+                </span>
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Bottom User Card + Logout */}
+        <div className="p-4 border-t border-line bg-canvas/50">
+          <div className="flex items-center gap-3 mb-3 px-1">
+            <div className="w-10 h-10 rounded-xl bg-white border border-line overflow-hidden flex items-center justify-center shrink-0">
+              {fotoDataUrl ? (
+                <img src={fotoDataUrl} alt="Avatar" className="w-full h-full object-cover" />
+              ) : (
+                <Icon name="user" className="w-5 h-5 text-brand-800" />
+              )}
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-[13px] font-bold text-ink truncate">{userData?.Nama || "-"}</p>
+              <p className="font-mono text-[11px] text-muted tabular-nums">ID {userData?.NoAnggota}</p>
+            </div>
+          </div>
+          <button
+            onClick={onLogout}
+            className="w-full h-9 rounded-xl border border-line bg-white hover:bg-red-50 hover:border-red-200 hover:text-red-700 text-muted text-[12.5px] font-semibold flex items-center justify-center gap-2 transition"
+          >
+            <Icon name="logout" className="w-4 h-4" />
+            Keluar Akun
+          </button>
+        </div>
+      </aside>
     );
 
-    const FileUploadBox = ({ label, icon, onUpload, currentUrl, isUploading, uploadMsg }) => {
-      const fileInputRef = useRef(null);
-      return (
-          <div className="flex flex-col gap-1.5">
-              <label className="text-[13px] font-sans font-semibold text-text-main">{label}</label>
-              <div 
-                  className={`border-2 border-dashed ${isUploading ? 'border-primary bg-primary-light/50' : 'border-primary/30 bg-surface active:bg-primary-light/30'} rounded-2xl p-3 flex flex-col items-center justify-center cursor-pointer transition-colors relative overflow-hidden min-h-[140px]`}
-                  onClick={() => !isUploading && fileInputRef.current.click()}
+    const MobileBottomNav = ({ activeScreen, onNavigate }) => (
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-line px-2 pt-1.5 pb-safe shadow-[0_-4px_20px_rgba(15,23,42,0.05)]">
+        <div className="grid grid-cols-4 max-w-md mx-auto">
+          {NAV_ITEMS.map((item) => {
+            const active = activeScreen === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => onNavigate(item.id)}
+                className={`flex flex-col items-center justify-center py-1 rounded-xl transition ${active ? "text-brand-800" : "text-muted"}`}
               >
-                  {isUploading ? (
-                      <div className="flex flex-col items-center gap-3 text-primary p-4">
-                          <span className="material-symbols-outlined animate-spin text-[32px]">progress_activity</span>
-                          <span className="text-[13px] font-sans font-semibold text-center">{uploadMsg || 'Mengunggah...'}</span>
-                      </div>
-                  ) : currentUrl ? (
-                      <div className="relative w-full h-32 flex items-center justify-center group bg-black/5 rounded-xl overflow-hidden">
-                          <img src={currentUrl} className="max-h-full max-w-full object-contain" alt="Preview" referrerPolicy="no-referrer" />
-                          <div className="absolute bottom-2 right-2 flex flex-col items-center justify-center">
-                              <span className="text-primary text-[11px] font-sans font-bold flex items-center gap-1 bg-white px-3 py-1.5 rounded-lg shadow-md border border-gray-100">
-                                  <span className="material-symbols-outlined text-[16px]">edit</span> Ganti
-                              </span>
-                          </div>
-                      </div>
-                  ) : (
-                      <div className="flex flex-col items-center gap-2 text-center p-4">
-                          <div className="w-12 h-12 rounded-full bg-primary-light/50 flex items-center justify-center text-primary mb-1">
-                              <span className="material-symbols-outlined text-[26px]">{icon || 'add_photo_alternate'}</span>
-                          </div>
-                          <span className="text-[13px] font-sans font-semibold text-text-main">Ketuk area ini untuk memilih foto</span>
-                          <span className="text-[11px] font-sans font-medium text-text-muted">Format: JPG/PNG • Maks. 5MB</span>
-                      </div>
-                  )}
-              </div>
-              <input type="file" ref={fileInputRef} className="hidden" accept="image/png, image/jpeg, image/webp" onChange={onUpload} />
-          </div>
-      );
-    };
+                <div className={`px-4 py-1 rounded-full transition-colors ${active ? "bg-brand-50 text-brand-800" : ""}`}>
+                  <Icon name={item.icon} className="w-[20px] h-[20px]" strokeWidth={active ? 2.2 : 1.8} />
+                </div>
+                <span className={`text-[11px] mt-0.5 ${active ? "font-bold text-brand-800" : "font-medium"}`}>
+                  {item.shortLabel || item.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+    );
 
-    /**
-     * Modal Ganti Sandi dengan Verifikasi Sandi Lama (Prioritas 1)
-     */
-    const PasswordModal = ({ isOpen, onClose, userData, setUserData, showToast }) => {
-      const [oldPassword, setOldPassword] = useState('');
-      const [newPassword, setNewPassword] = useState('');
-      const [confirmPassword, setConfirmPassword] = useState('');
+    // =========================================================================
+    // PASSWORD MODAL
+    // =========================================================================
+    const PasswordModal = ({ isOpen, isForced, onClose, session, onPasswordChanged, showToast, onSessionExpired }) => {
+      const [oldPassword, setOldPassword] = useState("");
+      const [newPassword, setNewPassword] = useState("");
+      const [confirmPassword, setConfirmPassword] = useState("");
       const [showOld, setShowOld] = useState(false);
       const [showNew, setShowNew] = useState(false);
       const [isLoading, setIsLoading] = useState(false);
-      
+      const [errMsg, setErrMsg] = useState("");
+
       if (!isOpen) return null;
 
+      const noAnggota = session?.userData?.NoAnggota || "";
+      const hasMinLen = newPassword.length >= 8;
+      const hasLetterAndNum = /[A-Za-z]/.test(newPassword) && /[0-9]/.test(newPassword);
+      const notSameAsId = newPassword.trim().toLowerCase() !== noAnggota.toLowerCase();
+      const matchesConfirm = confirmPassword.length > 0 && newPassword === confirmPassword;
+
       const handleSubmit = async (e) => {
-          e.preventDefault();
-          if (!oldPassword) {
-              showToast('Kata sandi saat ini (lama) wajib diisi!', 'warning');
-              return;
-          }
-          if (newPassword !== confirmPassword) {
-              showToast('Konfirmasi kata sandi baru tidak cocok!', 'error');
-              return;
-          }
-          if (newPassword.length < 5) {
-              showToast('Kata sandi baru minimal 5 karakter.', 'warning');
-              return;
-          }
-          
-          setIsLoading(true);
-          try {
-              const response = await fetch(GAS_URL, {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                  body: JSON.stringify({ 
-                    action: 'changePassword', 
-                    NoAnggota: userData.NoAnggota, 
-                    oldPassword: oldPassword.trim(),
-                    newPassword: newPassword.trim() 
-                  })
-              });
-              const result = await response.json();
-              if (result.status === 'success') {
-                  showToast('Kata sandi berhasil diperbarui.', 'success');
-                  if (setUserData) {
-                    setUserData(prev => ({ ...prev, _sessionPassword: newPassword.trim() }));
-                  }
-                  onClose();
-              } else {
-                  showToast(result.message || 'Gagal mengubah sandi', 'error');
-              }
-          } catch (err) {
-              showToast('Kesalahan jaringan. Coba lagi.', 'error');
-          } finally {
-              setIsLoading(false);
-          }
-      };
-
-      return (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-5 bg-black/50 backdrop-blur-sm animate-slide-up">
-              <div className="bg-surface rounded-3xl w-full max-w-[380px] shadow-2xl overflow-hidden flex flex-col">
-                  <div className="p-5 border-b border-gray-100 flex justify-between items-center">
-                      <h3 className="font-display font-bold text-[17px] text-text-main flex items-center gap-2">
-                          <span className="material-symbols-outlined text-primary">lock_reset</span>
-                          Ubah Kata Sandi Akun
-                      </h3>
-                      <button onClick={onClose} className="text-text-muted active:bg-gray-100 p-2 rounded-full transition-colors flex items-center justify-center">
-                          <span className="material-symbols-outlined text-[20px]">close</span>
-                      </button>
-                  </div>
-                  <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4">
-                      
-                      {/* Sandi Lama */}
-                      <div className="flex flex-col gap-1.5">
-                          <label className="text-[13px] font-sans font-semibold text-text-main">Kata Sandi Saat Ini (Lama)</label>
-                          <div className="relative flex items-center">
-                            <input 
-                                type={showOld ? "text" : "password"} 
-                                value={oldPassword} 
-                                onChange={(e) => setOldPassword(e.target.value)} 
-                                className="w-full h-11 pl-4 pr-11 bg-background rounded-xl border border-gray-200 text-text-main text-sm focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none" 
-                                required 
-                                placeholder="Ketik kata sandi lama Anda"
-                            />
-                            <button type="button" onClick={() => setShowOld(!showOld)} className="absolute right-3 text-text-muted p-1">
-                                <span className="material-symbols-outlined text-[18px]">{showOld ? 'visibility_off' : 'visibility'}</span>
-                            </button>
-                          </div>
-                      </div>
-
-                      {/* Sandi Baru */}
-                      <div className="flex flex-col gap-1.5">
-                          <label className="text-[13px] font-sans font-semibold text-text-main">Kata Sandi Baru</label>
-                          <div className="relative flex items-center">
-                            <input 
-                                type={showNew ? "text" : "password"} 
-                                value={newPassword} 
-                                onChange={(e) => setNewPassword(e.target.value)} 
-                                className="w-full h-11 pl-4 pr-11 bg-background rounded-xl border border-gray-200 text-text-main text-sm focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none" 
-                                required 
-                                placeholder="Minimal 5 karakter"
-                            />
-                            <button type="button" onClick={() => setShowNew(!showNew)} className="absolute right-3 text-text-muted p-1">
-                                <span className="material-symbols-outlined text-[18px]">{showNew ? 'visibility_off' : 'visibility'}</span>
-                            </button>
-                          </div>
-                      </div>
-
-                      {/* Konfirmasi Sandi Baru */}
-                      <div className="flex flex-col gap-1.5">
-                          <label className="text-[13px] font-sans font-semibold text-text-main">Konfirmasi Kata Sandi Baru</label>
-                          <input 
-                              type="password" 
-                              value={confirmPassword} 
-                              onChange={(e) => setConfirmPassword(e.target.value)} 
-                              className={`w-full h-11 px-4 bg-background rounded-xl border ${confirmPassword && newPassword !== confirmPassword ? 'border-error focus:ring-error/20' : 'border-gray-200 focus:border-primary focus:ring-primary/10'} text-text-main text-sm transition-all outline-none`}
-                              required 
-                              placeholder="Ulangi sandi baru"
-                          />
-                          {confirmPassword && newPassword !== confirmPassword && (
-                              <span className="text-[11px] font-sans font-medium text-error flex items-center gap-1 mt-0.5">
-                                  <span className="material-symbols-outlined text-[14px]">warning</span> Sandi tidak cocok
-                              </span>
-                          )}
-                      </div>
-
-                      <div className="mt-4 flex gap-3">
-                          <button type="button" onClick={onClose} className="flex-1 h-11 rounded-xl font-sans font-semibold text-text-main bg-gray-100 active:bg-gray-200 transition-colors text-[14px]">Batal</button>
-                          <button type="submit" disabled={isLoading} className="flex-1 h-11 rounded-xl font-sans font-semibold text-white bg-primary active:bg-primary-dark transition-colors flex items-center justify-center shadow-card text-[14px]">
-                              {isLoading ? <span className="material-symbols-outlined animate-spin text-[18px]">progress_activity</span> : 'Simpan Sandi'}
-                          </button>
-                      </div>
-                  </form>
-              </div>
-          </div>
-      );
-    };
-
-    /**
-     * Layar Edit Profil dengan Penguncian Data Resmi & Validasi Form (Prioritas 1 & 2)
-     */
-    const EditProfileScreen = ({ onNavigate, userData, setUserData, showToast }) => {
-      const [formData, setFormData] = useState(userData || {});
-      const [isLoading, setIsLoading] = useState(false);
-      const [uploadingState, setUploadingState] = useState({ Foto: false, KTP: false });
-      const [uploadMsg, setUploadMsg] = useState({ Foto: '', KTP: '' });
-      const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
-
-      const handleChange = (e) => {
-        const { name, value } = e.target;
-        
-        // Validasi input khusus angka untuk NIK, NoHP, Rekening
-        if (name === 'NoKTP' || name === 'NoHP' || name === 'NoRekening') {
-          const numericValue = value.replace(/[^0-9]/g, '');
-          setFormData({ ...formData, [name]: numericValue });
-          return;
-        }
-
-        setFormData({ ...formData, [name]: value });
-      };
-
-      const handleUpdateData = async (e) => {
         e.preventDefault();
+        setErrMsg("");
 
-        // Validasi NIK KTP (Wajib 16 Digit jika diisi)
-        if (formData.NoKTP && formData.NoKTP.length !== 16) {
-          showToast('Nomor KTP (NIK) harus berjumlah 16 digit angka.', 'warning');
-          return;
-        }
-
-        // Validasi No. Handphone (Minimal 10 digit)
-        if (formData.NoHP && formData.NoHP.length < 10) {
-          showToast('Nomor Handphone minimal 10 digit.', 'warning');
-          return;
-        }
+        if (!oldPassword.trim()) return setErrMsg("Masukkan kata sandi saat ini.");
+        if (!hasMinLen || !hasLetterAndNum || !notSameAsId) return setErrMsg("Kata sandi baru belum memenuhi seluruh syarat keamanan.");
+        if (!matchesConfirm) return setErrMsg("Konfirmasi kata sandi baru tidak cocok.");
 
         setIsLoading(true);
         try {
-          const response = await fetch(GAS_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ 
-              action: 'updateProfile', 
-              NoAnggota: userData.NoAnggota, 
-              password: userData._sessionPassword || '',
-              userData: formData 
-            })
+          const result = await apiCall({
+            action: "changePassword",
+            token: session.token,
+            NoAnggota: noAnggota,
+            oldPassword: oldPassword.trim(),
+            newPassword: newPassword.trim()
           });
-          const result = await response.json();
-          if (result.status === 'success') {
-            setUserData(formData);
-            showToast('Perubahan profil berhasil disimpan.', 'success');
-            onNavigate('dashboard');
+
+          if (result.code === "UNAUTHORIZED") return onSessionExpired(result.message);
+
+          if (result.status === "success") {
+            showToast("Kata sandi berhasil diperbarui.", "success");
+            setOldPassword("");
+            setNewPassword("");
+            setConfirmPassword("");
+            onPasswordChanged();
+            onClose();
           } else {
-            showToast(result.message || 'Gagal menyimpan profil.', 'error');
+            setErrMsg(result.message || "Gagal memperbarui kata sandi.");
           }
         } catch (err) {
-          showToast("Gagal terhubung ke server.", 'error');
+          setErrMsg("Gagal terhubung ke server. Coba lagi.");
         } finally {
           setIsLoading(false);
         }
       };
 
-      const handleFileUpload = (e, fileType) => {
-        const file = e.target.files[0];
-        if (!file) return;
-
-        if (file.size > 5 * 1024 * 1024) {
-            showToast('Ukuran file terlalu besar. Maksimal 5MB.', 'warning');
-            return;
-        }
-
-        setUploadingState(prev => ({...prev, [fileType]: true}));
-        setUploadMsg(prev => ({...prev, [fileType]: 'Mengoptimalkan foto...'}));
-        
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          const img = new Image();
-          img.onload = async () => {
-            setUploadMsg(prev => ({...prev, [fileType]: 'Mengunggah...'}));
-            const canvas = document.createElement('canvas');
-            const MAX_WIDTH = 800;
-            const MAX_HEIGHT = 800;
-            let width = img.width;
-            let height = img.height;
-
-            if (width > height) {
-              if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
-            } else {
-              if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; }
-            }
-
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-
-            const base64Compressed = canvas.toDataURL('image/jpeg', 0.75);
-            const base64Clean = base64Compressed.split(',')[1];
-
-            try {
-              const response = await fetch(GAS_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({
-                  action: 'uploadFile',
-                  NoAnggota: userData.NoAnggota,
-                  password: userData._sessionPassword || '',
-                  fileType: fileType,
-                  base64: base64Clean,
-                  mimeType: 'image/jpeg',
-                  fileName: file.name
-                })
-              });
-              const result = await response.json();
-              if (result.status === 'success') {
-                setFormData(prev => ({...prev, [fileType]: result.url}));
-                setUserData(prev => ({...prev, [fileType]: result.url}));
-                showToast(`${fileType} berhasil diperbarui.`, 'success');
-              } else {
-                showToast(result.message || 'Gagal mengunggah file', 'error');
-              }
-            } catch (err) {
-              showToast(`Gagal mengunggah ${fileType}. Periksa koneksi.`, 'error');
-            } finally {
-               setUploadingState(prev => ({...prev, [fileType]: false}));
-            }
-          };
-          img.src = event.target.result;
-        };
-        reader.readAsDataURL(file);
-      };
-
-      const SectionHeader = ({ title, subtitle, icon, borderColor }) => (
-        <div className="flex items-start gap-3 mb-5 relative">
-          <div className={`absolute -left-5 top-0 w-1.5 h-full rounded-r-full ${borderColor}`}></div>
-          <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 border ${borderColor.replace('bg-', 'border-').replace('text-', 'border-').replace('/10', '/30')} ${borderColor.replace('bg-', 'text-').replace('/10', '')} bg-surface shadow-sm`}>
-            <span className="material-symbols-outlined text-[22px]">{icon}</span>
-          </div>
-          <div className="pt-0.5">
-            <h3 className="font-display font-semibold text-[16px] text-text-main leading-tight">{title}</h3>
-            <p className="text-[12px] font-sans text-text-muted mt-0.5">{subtitle}</p>
-          </div>
+      const ReqItem = ({ ok, label }) => (
+        <div className={`flex items-center gap-2 text-[12px] ${ok ? "text-emerald-700 font-semibold" : "text-muted"}`}>
+          <span className={`w-4 h-4 rounded-full flex items-center justify-center ${ok ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-400"}`}>
+            <Icon name="check" className="w-2.5 h-2.5" strokeWidth={2.8} />
+          </span>
+          <span>{label}</span>
         </div>
       );
 
       return (
-        <div className="bg-background min-h-screen pb-32 w-full animate-slide-up">
-          <header className="flex items-center gap-3 w-full px-5 py-4 sticky top-0 z-40 bg-surface/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
-            <button onClick={() => onNavigate('dashboard')} className="w-10 h-10 flex items-center justify-center rounded-full active:bg-gray-100 transition-colors text-text-main">
-              <span className="material-symbols-outlined">arrow_back</span>
-            </button>
-            <h1 className="text-[18px] font-display font-bold text-text-main">Edit Profil Saya</h1>
-          </header>
+        <div className="fixed inset-0 z-[100] bg-brand-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+          <div className="bg-white w-full max-w-[440px] rounded-t-3xl sm:rounded-3xl border border-line shadow-2xl overflow-hidden animate-fade">
+            <div className="hero-gradient px-6 py-5 text-white flex items-start justify-between gap-3">
+              <div>
+                <h3 className="text-[17px] font-extrabold">
+                  {isForced ? "Perbarui Sandi Bawaan" : "Ubah Kata Sandi"}
+                </h3>
+                <p className="text-[12.5px] text-sky-100 mt-0.5 leading-snug">
+                  {isForced
+                    ? "Demi keamanan NIK, KTP & rekening Anda, ganti sandi bawaan dengan sandi pribadi."
+                    : "Gunakan kombinasi huruf dan angka yang kuat."}
+                </p>
+              </div>
+              <button onClick={onClose} className="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition">
+                <Icon name="x" className="w-4 h-4" />
+              </button>
+            </div>
 
-          <main className="max-w-xl mx-auto px-5 pt-6 flex flex-col gap-6">
-            
-            <form className="flex flex-col gap-8" onSubmit={handleUpdateData}>
-              
-              {/* Section: Data Resmi Terverifikasi */}
-              <section className="bg-surface rounded-3xl p-5 shadow-card border border-gray-100">
-                <SectionHeader title="Data Keanggotaan Resmi" subtitle="Hanya dapat diubah oleh Pengurus / HR Koperasi" icon="verified" borderColor="bg-primary/10 text-primary" />
-                <div className="flex flex-col gap-4">
-                  <InputField 
-                    label="Nomor Anggota" 
-                    name="NoAnggota" 
-                    value={formData.NoAnggota || '-'} 
-                    isReadOnly={true}
-                    lockBadge="Resmi"
-                    icon="badge" 
-                    helper="Nomor identitas tetap Anda di Koperasi AKM."
-                  />
-                  <InputField 
-                    label="Nama Lengkap (Sesuai KTP)" 
-                    name="Nama" 
-                    value={formData.Nama || ''} 
-                    isReadOnly={true}
-                    lockBadge="Terkunci"
-                    icon="person" 
-                    helper="Hubungi pengurus koperasi jika ada perubahan nama resmi."
-                  />
-                  <InputField 
-                    label="Site / Unit Penempatan" 
-                    name="Site" 
-                    value={formData.Site || ''} 
-                    isReadOnly={true}
-                    lockBadge="Terkunci"
-                    icon="location_on" 
-                    helper="Penempatan unit kerja resmi terdaftar."
-                  />
+            <form onSubmit={handleSubmit} className="p-6 space-y-4">
+              {errMsg && (
+                <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl px-3.5 py-2.5 text-[12.5px] font-medium flex items-start gap-2">
+                  <Icon name="alert" className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                  <span>{errMsg}</span>
                 </div>
-              </section>
+              )}
 
-              {/* Section: Data Biodata & Kontak (Dapat diedit oleh Anggota) */}
-              <section className="bg-surface rounded-3xl p-5 shadow-card border border-gray-100">
-                <SectionHeader title="Biodata & Kontak Pribadi" subtitle="Pastikan data aktif dan sesuai untuk verifikasi" icon="contact_page" borderColor="bg-primary/10 text-primary" />
-                <div className="flex flex-col gap-4">
-                  <InputField 
-                    label="Tempat, Tanggal Lahir" 
-                    name="TempatTanggalLahir" 
-                    value={formData.TempatTanggalLahir || ''} 
-                    onChange={handleChange} 
-                    icon="event" 
-                    placeholder="Contoh: Tabalong, 15 Agu 1992" 
+              <div>
+                <label className="block text-[12.5px] font-bold text-ink mb-1.5">Kata Sandi Saat Ini</label>
+                <div className="relative">
+                  <input
+                    type={showOld ? "text" : "password"}
+                    value={oldPassword}
+                    onChange={(e) => setOldPassword(e.target.value)}
+                    placeholder={isForced ? `Masukkan No. Anggota (${noAnggota})` : "Masukkan sandi saat ini"}
+                    className="w-full h-11 pl-3.5 pr-10 bg-canvas rounded-xl border border-line text-[14px] focus:bg-white focus:border-brand-700 outline-none"
+                    required
                   />
-                  
-                  <InputField 
-                    label="Nomor Induk Kependudukan (NIK KTP)" 
-                    name="NoKTP" 
-                    value={formData.NoKTP || ''} 
-                    onChange={handleChange} 
-                    icon="credit_card" 
-                    type="text"
-                    maxLength="16"
-                    placeholder="16 digit NIK KTP Anda"
-                    helper={formData.NoKTP && formData.NoKTP.length !== 16 ? `⚠️ Masih ${formData.NoKTP.length} digit (wajib 16 digit)` : 'Format 16 digit angka'}
-                  />
-
-                  <InputField 
-                    label="Nomor Pokok Wajib Pajak (NPWP)" 
-                    name="NPWP" 
-                    value={formData.NPWP || ''} 
-                    onChange={handleChange} 
-                    icon="receipt_long" 
-                    placeholder="Contoh: 12.345.678.9-123.000"
-                  />
-
-                  <InputField 
-                    label="Alamat Email Aktif" 
-                    name="Email" 
-                    value={formData.Email || ''} 
-                    onChange={handleChange} 
-                    icon="mail" 
-                    type="email" 
-                    placeholder="email@perusahaan.com"
-                  />
-
-                  <InputField 
-                    label="Nomor WhatsApp / Handphone" 
-                    name="NoHP" 
-                    value={formData.NoHP || ''} 
-                    onChange={handleChange} 
-                    icon="call" 
-                    type="tel" 
-                    placeholder="081234567890"
-                    helper="Nomor aktif untuk konfirmasi & notifikasi transaksi"
-                  />
-                  
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[13px] font-sans font-semibold text-text-main">Alamat Lengkap Domisili</label>
-                    <textarea 
-                      name="Alamat" 
-                      value={formData.Alamat || ''} 
-                      onChange={handleChange} 
-                      rows="3" 
-                      className="w-full p-3.5 bg-background rounded-xl border border-gray-200 text-text-main text-[14px] font-sans focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none resize-none leading-relaxed" 
-                      placeholder="Tuliskan alamat domisili lengkap..."
-                    ></textarea>
-                  </div>
+                  <button type="button" onClick={() => setShowOld(!showOld)} className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-muted">
+                    <Icon name={showOld ? "eyeOff" : "eye"} className="w-4 h-4" />
+                  </button>
                 </div>
-              </section>
+              </div>
 
-              {/* Section: Data Rekening */}
-              <section className="bg-surface rounded-3xl p-5 shadow-card border border-gray-100">
-                <SectionHeader title="Rekening Bank Pribadi" subtitle="Untuk pencairan dana pinjaman dan simpanan" icon="account_balance" borderColor="bg-secondary/10 text-secondary-dark" />
-                <div className="flex flex-col gap-4">
-                  <InputField 
-                    label="Nama Bank" 
-                    name="NamaBank" 
-                    value={formData.NamaBank || ''} 
-                    onChange={handleChange} 
-                    icon="domain" 
-                    placeholder="Contoh: Bank Mandiri, BCA, BRI" 
+              <div>
+                <label className="block text-[12.5px] font-bold text-ink mb-1.5">Kata Sandi Baru</label>
+                <div className="relative">
+                  <input
+                    type={showNew ? "text" : "password"}
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="Minimal 8 karakter (huruf & angka)"
+                    className="w-full h-11 pl-3.5 pr-10 bg-canvas rounded-xl border border-line text-[14px] focus:bg-white focus:border-brand-700 outline-none"
+                    required
                   />
-                  <InputField 
-                    label="Nomor Rekening" 
-                    name="NoRekening" 
-                    value={formData.NoRekening || ''} 
-                    onChange={handleChange} 
-                    icon="numbers" 
-                    type="text"
-                    placeholder="Hanya angka nomor rekening"
-                  />
+                  <button type="button" onClick={() => setShowNew(!showNew)} className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-muted">
+                    <Icon name={showNew ? "eyeOff" : "eye"} className="w-4 h-4" />
+                  </button>
                 </div>
-              </section>
-
-              {/* Section: Dokumen */}
-              <section className="bg-surface rounded-3xl p-5 shadow-card border border-gray-100">
-                <SectionHeader title="Dokumen Pendukung" subtitle="Upload foto profil & KTP asli" icon="folder_shared" borderColor="bg-primary/10 text-primary" />
-                <div className="flex flex-col gap-5">
-                  <FileUploadBox 
-                      label="Foto Profil Utama" 
-                      icon="account_circle"
-                      onUpload={(e) => handleFileUpload(e, 'Foto')} 
-                      currentUrl={getSafeImageUrl(formData.Foto)} 
-                      isUploading={uploadingState.Foto}
-                      uploadMsg={uploadMsg.Foto}
-                  />
-                  <FileUploadBox 
-                      label="Foto KTP Asli" 
-                      icon="id_card"
-                      onUpload={(e) => handleFileUpload(e, 'KTP')} 
-                      currentUrl={getSafeImageUrl(formData.KTP)} 
-                      isUploading={uploadingState.KTP}
-                      uploadMsg={uploadMsg.KTP}
-                  />
+                <div className="mt-2.5 space-y-1.5 bg-canvas rounded-xl p-3 border border-line/70">
+                  <ReqItem ok={hasMinLen} label="Minimal 8 karakter" />
+                  <ReqItem ok={hasLetterAndNum} label="Kombinasi huruf dan angka" />
+                  <ReqItem ok={newPassword.length > 0 && notSameAsId} label="Tidak sama dengan Nomor Anggota" />
                 </div>
-              </section>
+              </div>
 
-              {/* Submit Button (Sticky at bottom, above nav) */}
-              <div className="fixed bottom-[72px] left-0 w-full z-30 px-5 py-3 bg-gradient-to-t from-background via-background/90 to-transparent">
-                 <button disabled={isLoading} className={`w-full max-w-xl mx-auto h-[52px] bg-gradient-to-r from-primary to-primary-dark text-white rounded-2xl font-display font-semibold text-[15px] shadow-[0_8px_24px_rgba(0,82,204,0.3)] active:scale-95 active:shadow-inner transition-transform flex items-center justify-center gap-2 ${isLoading ? 'opacity-80' : ''}`} type="submit">
-                   {isLoading ? (
-                       <><span className="material-symbols-outlined animate-spin text-[22px]">progress_activity</span> Menyimpan...</>
-                   ) : (
-                       <><span className="material-symbols-outlined text-[22px]">save</span> Simpan Perubahan Profil</>
-                   )}
-                 </button>
+              <div>
+                <label className="block text-[12.5px] font-bold text-ink mb-1.5">Konfirmasi Kata Sandi Baru</label>
+                <input
+                  type="password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Ketik ulang kata sandi baru"
+                  className={`w-full h-11 px-3.5 bg-canvas rounded-xl border text-[14px] focus:bg-white outline-none ${confirmPassword && !matchesConfirm ? "border-red-400" : "border-line focus:border-brand-700"}`}
+                  required
+                />
+              </div>
+
+              <div className="pt-1 flex gap-2.5">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="flex-1 h-11 rounded-xl border border-line bg-white text-[13.5px] font-semibold text-muted hover:text-ink"
+                >
+                  {isForced ? "Nanti Saja" : "Batal"}
+                </button>
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="flex-[1.5] h-11 rounded-xl hero-gradient hover:brightness-110 disabled:opacity-70 text-white text-[13.5px] font-bold flex items-center justify-center gap-2 shadow-sm"
+                >
+                  {isLoading ? <Icon name="loader" className="w-4 h-4 animate-spin" /> : "Simpan Sandi Baru"}
+                </button>
               </div>
             </form>
+          </div>
+        </div>
+      );
+    };
 
-            {/* Change Password Trigger */}
-            <div className="mt-2 mb-10 pb-8">
-               <button type="button" onClick={() => setIsPasswordModalOpen(true)} className="w-full h-12 bg-surface border-2 border-gray-200 text-text-main rounded-xl font-sans font-semibold text-[14px] active:bg-gray-100 transition-colors flex items-center justify-center gap-2 shadow-sm">
-                   <span className="material-symbols-outlined text-primary text-[20px]">key</span> Ubah Kata Sandi Akun
-               </button>
-               <p className="text-center text-[11px] font-sans text-text-muted mt-3">Pembaruan data dilindungi sistem keamanan Koperasi AKM.</p>
+    // =========================================================================
+    // FULL CARD MODAL
+    // =========================================================================
+    const FullCardModal = ({ isOpen, onClose, userData, fotoDataUrl }) => {
+      if (!isOpen) return null;
+      return (
+        <div className="fixed inset-0 z-[100] bg-brand-950/75 backdrop-blur-sm flex items-center justify-center p-5" onClick={onClose}>
+          <div className="w-full max-w-[420px] animate-fade" onClick={(e) => e.stopPropagation()}>
+            <DigitalMemberCard userData={userData} fotoDataUrl={fotoDataUrl} isLoadingFoto={false} />
+            <button
+              onClick={onClose}
+              className="w-full mt-4 h-11 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[13.5px] font-bold border border-white/20 transition"
+            >
+              Tutup Pratinjau Kartu
+            </button>
+          </div>
+        </div>
+      );
+    };
+
+    // =========================================================================
+    // DASHBOARD SCREEN (LIVIN' / GOPAY FINTECH FEEL — FULL RESPONSIVE)
+    // =========================================================================
+    const DashboardScreen = ({ session, fotoDataUrl, isLoadingFoto, onNavigate, onOpenProfileTab, onOpenPasswordModal }) => {
+      const [showFullCard, setShowFullCard] = useState(false);
+      const u = session.userData;
+      const firstName = u?.Nama ? u.Nama.split(" ")[0] : "Anggota";
+      const greeting = getTimeGreeting();
+      const completion = useMemo(() => computeProfileCompletion(u), [u]);
+      const quickServices = SERVICES.filter(s => s.active);
+
+      return (
+        <div className="pb-24 lg:pb-10 animate-fade">
+          {/* MOBILE DYNAMIC CURVED HERO HEADER */}
+          <div className="lg:hidden hero-gradient topo-overlay text-white px-5 pt-6 pb-20 rounded-b-[28px] relative overflow-hidden">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-xl bg-white p-1.5 shadow-sm flex items-center justify-center shrink-0">
+                  <img src={LOGO_URL} alt="AKM" className="w-full h-full object-contain" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[12px] text-emerald-200 font-medium leading-none">{greeting},</p>
+                  <h1 className="text-[17px] font-extrabold truncate mt-1 leading-none">{firstName}</h1>
+                </div>
+              </div>
+              {u?.Site && (
+                <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/15 border border-white/20 text-[11.5px] font-bold shrink-0">
+                  <Icon name="mapPin" className="w-3.5 h-3.5 text-emerald-300" />
+                  {u.Site}
+                </span>
+              )}
             </div>
-            
-          </main>
-          
-          <BottomNav activeTab="profile" onNavigate={onNavigate} />
-          <PasswordModal 
-            isOpen={isPasswordModalOpen} 
-            onClose={() => setIsPasswordModalOpen(false)} 
-            userData={userData} 
-            setUserData={setUserData}
-            showToast={showToast} 
+          </div>
+
+          {/* MAIN RESPONSIVE CONTAINER */}
+          <div className="max-w-[1160px] mx-auto px-5 lg:px-8 -mt-14 lg:mt-0 lg:pt-8 space-y-6">
+
+            {/* DESKTOP HERO BANNER */}
+            <div className="hidden lg:flex hero-gradient topo-overlay rounded-3xl p-7 text-white items-center justify-between gap-6 relative overflow-hidden shadow-lg shadow-brand-900/15">
+              <div className="relative z-10">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11.5px] font-semibold text-emerald-200 mb-3">
+                  <Icon name="mapPin" className="w-3.5 h-3.5" />
+                  Unit Penempatan: {u?.Site || "Kopkar AKM"}
+                </span>
+                <h1 className="text-[28px] font-extrabold tracking-tight leading-tight">
+                  {greeting}, {u?.Nama || "Anggota"}
+                </h1>
+                <p className="text-[14px] text-sky-100/90 mt-1">
+                  Kelola keanggotaan, dokumen pribadi, dan akses layanan koperasi Anda dari satu tempat.
+                </p>
+              </div>
+              <div className="relative z-10 flex items-center gap-3 shrink-0">
+                <button
+                  onClick={() => onOpenProfileTab("biodata")}
+                  className="h-11 px-4 rounded-xl bg-white text-brand-900 hover:bg-brand-50 text-[13.5px] font-bold inline-flex items-center gap-2 shadow-sm transition"
+                >
+                  <Icon name="edit" className="w-4 h-4" />
+                  Update Profil
+                </button>
+                <button
+                  onClick={() => setShowFullCard(true)}
+                  className="h-11 px-4 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-[13.5px] font-bold inline-flex items-center gap-2 transition"
+                >
+                  <Icon name="idCard" className="w-4 h-4" />
+                  Kartu Anggota
+                </button>
+              </div>
+            </div>
+
+            {/* DEFAULT PASSWORD SECURITY BANNER */}
+            {session.mustChangePassword && (
+              <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                    <Icon name="alert" className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-[13.5px] font-bold text-amber-950">Akun Masih Menggunakan Sandi Bawaan</p>
+                    <p className="text-[12.5px] text-amber-900/80 mt-0.5">
+                      Segera ganti kata sandi Anda agar data NIK, KTP, dan nomor rekening tetap terlindungi.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={onOpenPasswordModal}
+                  className="shrink-0 h-9 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-[12.5px] font-bold transition"
+                >
+                  Ubah Sandi
+                </button>
+              </div>
+            )}
+
+            {/* 12-COLUMN RESPONSIVE BENTO GRID */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+              {/* RIGHT ON DESKTOP / TOP ON MOBILE: DIGITAL MEMBER CARD */}
+              <div className="lg:col-span-5 lg:order-2 space-y-4">
+                <DigitalMemberCard
+                  userData={u}
+                  fotoDataUrl={fotoDataUrl}
+                  isLoadingFoto={isLoadingFoto}
+                  onExpand={() => setShowFullCard(true)}
+                  onClickAvatar={() => onOpenProfileTab("dokumen")}
+                />
+
+                {/* Quick Status Pills */}
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    onClick={() => onOpenProfileTab("rekening")}
+                    className="bg-white rounded-2xl border border-line p-3.5 text-left hover:border-brand-600/40 hover:shadow-sm transition group"
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                        <Icon name="landmark" className="w-4 h-4" />
+                      </span>
+                      <Icon name="chevronRight" className="w-4 h-4 text-slate-400 group-hover:text-brand-700" />
+                    </div>
+                    <p className="text-[11px] font-semibold text-muted">Rekening Bank</p>
+                    <p className="text-[13px] font-bold text-ink truncate mt-0.5">
+                      {u?.NamaBank || "Belum Diatur"}
+                    </p>
+                  </button>
+
+                  <button
+                    onClick={() => onOpenProfileTab("dokumen")}
+                    className="bg-white rounded-2xl border border-line p-3.5 text-left hover:border-brand-600/40 hover:shadow-sm transition group"
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <span className={`w-8 h-8 rounded-xl flex items-center justify-center ${u?.hasKTP ? "bg-blue-50 text-blue-600" : "bg-amber-50 text-amber-600"}`}>
+                        <Icon name="idCard" className="w-4 h-4" />
+                      </span>
+                      <Icon name="chevronRight" className="w-4 h-4 text-slate-400 group-hover:text-brand-700" />
+                    </div>
+                    <p className="text-[11px] font-semibold text-muted">Dokumen KTP</p>
+                    <p className={`text-[13px] font-bold mt-0.5 ${u?.hasKTP ? "text-emerald-700" : "text-amber-700"}`}>
+                      {u?.hasKTP ? "Tersimpan Privat" : "Perlu Diunggah"}
+                    </p>
+                  </button>
+                </div>
+              </div>
+
+              {/* LEFT ON DESKTOP / MIDDLE ON MOBILE: LIVELY FINTECH SERVICES + PROFILE COMPLETION */}
+              <div className="lg:col-span-7 lg:order-1 space-y-6">
+
+                {/* Fintech Quick Menu (4-col icon bar on mobile, rich 2x2 cards on tablet/desktop) */}
+                <section className="bg-white rounded-3xl border border-line p-5 shadow-sm shadow-slate-900/[0.02]">
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <h2 className="text-[15.5px] font-extrabold text-ink">Layanan Koperasi</h2>
+                      <p className="text-[12px] text-muted hidden sm:block">Pilih layanan finansial dan unit usaha Kopkar AKM</p>
+                    </div>
+                    <button
+                      onClick={() => onNavigate("services")}
+                      className="text-[12.5px] font-bold text-brand-800 hover:text-brand-700 inline-flex items-center gap-0.5"
+                    >
+                      Lihat Semua <Icon name="chevronRight" className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  {/* Mobile 4-col Superapp Icon Grid */}
+                  <div className="grid grid-cols-4 gap-2 sm:hidden">
+                    {quickServices.map((srv) => (
+                      <a
+                        key={srv.id}
+                        href={srv.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex flex-col items-center text-center p-2 rounded-2xl active:scale-95 transition"
+                      >
+                        <div className={`w-12 h-12 rounded-2xl ${srv.colorBg} ${srv.colorText} flex items-center justify-center mb-1.5 shadow-sm`}>
+                          <Icon name={srv.icon} className="w-[22px] h-[22px]" />
+                        </div>
+                        <span className="text-[11.5px] font-bold text-ink leading-tight">{srv.shortTitle}</span>
+                      </a>
+                    ))}
+                  </div>
+
+                  {/* Tablet / Desktop 2x2 Rich Fintech Service Cards */}
+                  <div className="hidden sm:grid sm:grid-cols-2 gap-3.5">
+                    {quickServices.map((srv) => (
+                      <a
+                        key={srv.id}
+                        href={srv.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group rounded-2xl border border-line bg-canvas/50 hover:bg-white hover:border-brand-600/40 hover:shadow-md hover:shadow-brand-900/5 p-4 transition-all flex items-start gap-3.5"
+                      >
+                        <div className={`w-11 h-11 rounded-2xl ${srv.colorBg} ${srv.colorText} ${srv.colorRing} flex items-center justify-center shrink-0 transition-colors`}>
+                          <Icon name={srv.icon} className="w-5 h-5" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <h3 className="text-[14px] font-bold text-ink group-hover:text-brand-800 transition-colors truncate">{srv.title}</h3>
+                            <Icon name="arrowUpRight" className="w-4 h-4 text-slate-400 group-hover:text-brand-700 shrink-0" />
+                          </div>
+                          <p className="text-[12px] text-muted mt-1 line-clamp-2 leading-relaxed">{srv.desc}</p>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </section>
+
+                {/* Profile Completion Progress Card */}
+                <section className="bg-white rounded-3xl border border-line p-5 shadow-sm shadow-slate-900/[0.02]">
+                  <div className="flex items-center justify-between gap-3 mb-3">
+                    <div>
+                      <h2 className="text-[15px] font-extrabold text-ink">Kelengkapan Data Keanggotaan</h2>
+                      <p className="text-[12px] text-muted mt-0.5">
+                        {completion.doneCount} dari {completion.totalCount} informasi utama telah terisi
+                      </p>
+                    </div>
+                    <span className={`font-mono text-[16px] font-extrabold tabular-nums px-3 py-1 rounded-xl ${
+                      completion.percent === 100 ? "bg-emerald-50 text-emerald-700" : "bg-brand-50 text-brand-800"
+                    }`}>
+                      {completion.percent}%
+                    </span>
+                  </div>
+
+                  {/* Gradient Progress Bar */}
+                  <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all duration-500"
+                      style={{
+                        width: `${completion.percent}%`,
+                        background: completion.percent === 100
+                          ? "linear-gradient(90deg, #059669, #10B981)"
+                          : "linear-gradient(90deg, #0A4D8C, #059669)"
+                      }}
+                    ></div>
+                  </div>
+
+                  {completion.missing.length > 0 ? (
+                    <div className="mt-4">
+                      <p className="text-[12px] font-semibold text-muted mb-2">Klik untuk melengkapi data yang belum terisi:</p>
+                      <div className="flex flex-wrap gap-2">
+                        {completion.missing.map((item) => (
+                          <button
+                            key={item.key}
+                            onClick={() => onOpenProfileTab(item.tab)}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-canvas hover:bg-brand-50 border border-line hover:border-brand-200 text-[12px] font-semibold text-ink hover:text-brand-800 transition"
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                            {item.label}
+                            <Icon name="chevronRight" className="w-3.5 h-3.5 text-slate-400" />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="mt-3.5 flex items-center justify-between gap-3 bg-emerald-50 border border-emerald-100 rounded-2xl px-4 py-3">
+                      <span className="text-[12.5px] font-semibold text-emerald-800 inline-flex items-center gap-2">
+                        <Icon name="checkCircle" className="w-4 h-4 text-emerald-600 shrink-0" />
+                        Data biodata, rekening & KTP Anda sudah lengkap!
+                      </span>
+                      <button
+                        onClick={() => onOpenProfileTab("biodata")}
+                        className="text-[12px] font-bold text-emerald-700 hover:underline shrink-0"
+                      >
+                        Lihat Profil
+                      </button>
+                    </div>
+                  )}
+                </section>
+              </div>
+            </div>
+          </div>
+
+          <FullCardModal
+            isOpen={showFullCard}
+            onClose={() => setShowFullCard(false)}
+            userData={u}
+            fotoDataUrl={fotoDataUrl}
           />
         </div>
       );
     };
 
-    function App() {
-      const [currentScreen, setCurrentScreen] = useState('login');
-      const [userData, setUserData] = useState(null);
-      const [toastData, setToastData] = useState(null);
-      const [toastKey, setToastKey] = useState(0); 
+    // =========================================================================
+    // SERVICES SCREEN
+    // =========================================================================
+    const ServicesScreen = () => {
+      const finansial = SERVICES.filter(s => s.category === "finansial");
+      const lainnya = SERVICES.filter(s => s.category === "lainnya");
 
-      const showToast = (message, type = 'info') => {
-          setToastData({ message, type });
-          setToastKey(prev => prev + 1);
-          setTimeout(() => setToastData(null), 3500);
+      const Card = ({ srv }) => {
+        if (!srv.active) {
+          return (
+            <div className="bg-white/75 rounded-2xl border border-line p-5 flex flex-col justify-between opacity-75">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center shrink-0">
+                  <Icon name={srv.icon} className="w-6 h-6" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-[15px] font-bold text-slate-600">{srv.title}</h3>
+                    <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Segera</span>
+                  </div>
+                  <p className="text-[13px] text-muted mt-1 leading-relaxed">{srv.desc}</p>
+                </div>
+              </div>
+              <div className="mt-5 pt-3.5 border-t border-line">
+                <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-slate-400">
+                  <Icon name="lock" className="w-3.5 h-3.5" /> Dalam pengembangan
+                </span>
+              </div>
+            </div>
+          );
+        }
+
+        return (
+          <a
+            href={srv.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group bg-white rounded-2xl border border-line hover:border-brand-600/40 hover:shadow-lg hover:shadow-brand-900/5 p-5 flex flex-col justify-between transition-all"
+          >
+            <div className="flex items-start gap-4">
+              <div className={`w-12 h-12 rounded-2xl ${srv.colorBg} ${srv.colorText} ${srv.colorRing} flex items-center justify-center shrink-0 transition-colors`}>
+                <Icon name={srv.icon} className="w-6 h-6" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h3 className="text-[15px] font-bold text-ink group-hover:text-brand-800 transition-colors">{srv.title}</h3>
+                  {srv.badge && (
+                    <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">
+                      {srv.badge}
+                    </span>
+                  )}
+                </div>
+                <p className="text-[13px] text-muted mt-1 leading-relaxed">{srv.desc}</p>
+              </div>
+            </div>
+            <div className="mt-5 pt-3.5 border-t border-line flex items-center justify-between text-[13px] font-bold text-brand-800 group-hover:text-emerald-700 transition-colors">
+              <span>Buka Layanan</span>
+              <Icon name="arrowUpRight" className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </div>
+          </a>
+        );
       };
 
       return (
-        <div className="w-full flex justify-center bg-gray-100 min-h-screen">
-          <div className="w-full max-w-[480px] bg-background relative shadow-2xl overflow-x-hidden flex flex-col mx-auto">
-            
-            {/* Global Toast Container */}
-            {toastData && <Toast key={toastKey} message={toastData.message} type={toastData.type} />}
-
-            {/* Screen Routing */}
-            {currentScreen === 'login' && <LoginScreen onLoginSuccess={(data) => { setUserData(data); setCurrentScreen('dashboard'); }} showToast={showToast} />}
-            {currentScreen === 'dashboard' && <DashboardScreen userData={userData} onNavigate={setCurrentScreen} />}
-            {currentScreen === 'edit-profile' && <EditProfileScreen userData={userData} setUserData={setUserData} onNavigate={setCurrentScreen} showToast={showToast} />}
-            {currentScreen === 'services' && <ServicesScreen onNavigate={setCurrentScreen} />}
-          
+        <div className="pb-24 lg:pb-10 animate-fade">
+          <div className="hero-gradient topo-overlay text-white px-5 lg:px-8 pt-6 pb-8 lg:rounded-none">
+            <div className="max-w-[1160px] mx-auto">
+              <h1 className="text-[22px] lg:text-[26px] font-extrabold tracking-tight">Layanan Koperasi</h1>
+              <p className="text-[13.5px] text-sky-100/90 mt-1">
+                Ajukan layanan simpan pinjam dan fasilitas resmi Koperasi Karyawan Adaro Karya Mandiri.
+              </p>
+            </div>
           </div>
+
+          <div className="max-w-[1160px] mx-auto px-5 lg:px-8 pt-6 space-y-8">
+            <section>
+              <h2 className="text-[13px] font-extrabold uppercase tracking-[0.1em] text-muted mb-3.5">
+                Layanan Finansial
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                {finansial.map(srv => <Card key={srv.id} srv={srv} />)}
+              </div>
+            </section>
+
+            <section>
+              <h2 className="text-[13px] font-extrabold uppercase tracking-[0.1em] text-muted mb-3.5">
+                Unit Usaha & Informasi
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                {lainnya.map(srv => <Card key={srv.id} srv={srv} />)}
+              </div>
+            </section>
+          </div>
+        </div>
+      );
+    };
+
+    // =========================================================================
+    // PROFILE SCREEN — RESPONSIVE 2-COLUMN ON DESKTOP + SUB-TABS
+    // =========================================================================
+    const ProfileScreen = ({
+      session,
+      initialTab,
+      fotoDataUrl,
+      ktpDataUrl,
+      isLoadingFoto,
+      isLoadingKtp,
+      onLoadKtp,
+      onUpdateUserData,
+      onFileUploaded,
+      showToast,
+      onSessionExpired
+    }) => {
+      const [activeTab, setActiveTab] = useState(initialTab || "biodata");
+      const [formData, setFormData] = useState({ ...session.userData });
+      const [isSaving, setIsSaving] = useState(false);
+      const [uploading, setUploading] = useState({ Foto: false, KTP: false });
+      const [revealKtp, setRevealKtp] = useState(false);
+
+      useEffect(() => {
+        if (initialTab) setActiveTab(initialTab);
+      }, [initialTab]);
+
+      const isStandardBank = BANK_OPTIONS.slice(0, -1).some(
+        b => b.toLowerCase() === (formData.NamaBank || "").trim().toLowerCase()
+      );
+      const [bankSelect, setBankSelect] = useState(() => {
+        if (!formData.NamaBank) return "";
+        const match = BANK_OPTIONS.slice(0, -1).find(
+          b => b.toLowerCase() === formData.NamaBank.trim().toLowerCase()
+        );
+        return match || "Lainnya";
+      });
+
+      const completion = useMemo(() => computeProfileCompletion(formData), [formData]);
+
+      const handleChange = (name, value) => {
+        if (name === "NoKTP" || name === "NoHP" || name === "NoRekening") {
+          value = value.replace(/[^0-9]/g, "");
+        }
+        setFormData(prev => ({ ...prev, [name]: value }));
+      };
+
+      const handleBankSelectChange = (val) => {
+        setBankSelect(val);
+        if (val !== "Lainnya") {
+          setFormData(prev => ({ ...prev, NamaBank: val }));
+        } else if (isStandardBank) {
+          setFormData(prev => ({ ...prev, NamaBank: "" }));
+        }
+      };
+
+      const handleSaveProfile = async (e) => {
+        e.preventDefault();
+
+        if (formData.NoKTP && formData.NoKTP.length !== 16) {
+          showToast("NIK KTP harus berjumlah tepat 16 digit angka.", "warning");
+          setActiveTab("biodata");
+          return;
+        }
+        if (formData.NoHP && (formData.NoHP.length < 10 || formData.NoHP.length > 15)) {
+          showToast("Nomor HP harus 10 hingga 15 digit angka.", "warning");
+          setActiveTab("biodata");
+          return;
+        }
+        if (formData.Email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.Email.trim())) {
+          showToast("Format alamat email tidak valid.", "warning");
+          setActiveTab("biodata");
+          return;
+        }
+
+        setIsSaving(true);
+        try {
+          const result = await apiCall({
+            action: "updateProfile",
+            token: session.token,
+            NoAnggota: session.userData.NoAnggota,
+            userData: {
+              TempatTanggalLahir: formData.TempatTanggalLahir || "",
+              NoKTP: formData.NoKTP || "",
+              NPWP: formData.NPWP || "",
+              NoHP: formData.NoHP || "",
+              Email: formData.Email || "",
+              Alamat: formData.Alamat || "",
+              NamaBank: formData.NamaBank || "",
+              NoRekening: formData.NoRekening || ""
+            }
+          });
+
+          if (result.code === "UNAUTHORIZED") return onSessionExpired(result.message);
+
+          if (result.status === "success") {
+            onUpdateUserData(formData);
+            showToast("Perubahan profil berhasil disimpan.", "success");
+          } else {
+            showToast(result.message || "Gagal menyimpan profil.", "error");
+          }
+        } catch (err) {
+          showToast("Koneksi gagal. Periksa jaringan internet Anda.", "error");
+        } finally {
+          setIsSaving(false);
+        }
+      };
+
+      const handleFileUpload = (e, fileType) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        e.target.value = "";
+
+        if (file.size > 5 * 1024 * 1024) {
+          showToast("Ukuran file maksimal 5MB.", "warning");
+          return;
+        }
+
+        setUploading(prev => ({ ...prev, [fileType]: true }));
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = async () => {
+            const canvas = document.createElement("canvas");
+            const MAX_DIM = 1000;
+            let width = img.width;
+            let height = img.height;
+
+            if (width > height && width > MAX_DIM) {
+              height = Math.round(height * (MAX_DIM / width));
+              width = MAX_DIM;
+            } else if (height >= width && height > MAX_DIM) {
+              width = Math.round(width * (MAX_DIM / height));
+              height = MAX_DIM;
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+            const base64Clean = dataUrl.split(",")[1];
+
+            try {
+              const result = await apiCall({
+                action: "uploadFile",
+                token: session.token,
+                NoAnggota: session.userData.NoAnggota,
+                fileType,
+                base64: base64Clean,
+                mimeType: "image/jpeg"
+              });
+
+              if (result.code === "UNAUTHORIZED") return onSessionExpired(result.message);
+
+              if (result.status === "success") {
+                onFileUploaded(fileType, dataUrl);
+                setFormData(prev => ({ ...prev, [fileType === "Foto" ? "hasFoto" : "hasKTP"]: true }));
+                showToast(`${fileType} berhasil disimpan secara privat.`, "success");
+              } else {
+                showToast(result.message || `Gagal mengunggah ${fileType}.`, "error");
+              }
+            } catch (err) {
+              showToast(`Gagal mengunggah ${fileType}. Periksa koneksi.`, "error");
+            } finally {
+              setUploading(prev => ({ ...prev, [fileType]: false }));
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      const handleToggleRevealKtp = () => {
+        const next = !revealKtp;
+        setRevealKtp(next);
+        if (next && session.userData.hasKTP && !ktpDataUrl && !isLoadingKtp) {
+          onLoadKtp();
+        }
+      };
+
+      const tabs = [
+        { id: "biodata", label: "Biodata", icon: "user" },
+        { id: "rekening", label: "Rekening", icon: "landmark" },
+        { id: "dokumen", label: "Dokumen", icon: "idCard" }
+      ];
+
+      const fotoInputRef = useRef(null);
+      const ktpInputRef = useRef(null);
+
+      return (
+        <div className="pb-24 lg:pb-10 animate-fade">
+          {/* Header Banner */}
+          <div className="hero-gradient topo-overlay text-white px-5 lg:px-8 pt-6 pb-8">
+            <div className="max-w-[1160px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h1 className="text-[22px] lg:text-[26px] font-extrabold tracking-tight">Profil & Dokumen</h1>
+                <p className="text-[13.5px] text-sky-100/90 mt-1">
+                  Pastikan biodata, rekening pencairan, dan KTP Anda selalu mutakhir.
+                </p>
+              </div>
+              <span className="self-start sm:self-auto font-mono text-[12.5px] font-bold px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 tabular-nums">
+                Kelengkapan {completion.percent}%
+              </span>
+            </div>
+          </div>
+
+          <div className="max-w-[1160px] mx-auto px-5 lg:px-8 pt-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+              {/* LEFT COLUMN: MEMBER SUMMARY + TAB SWITCHER */}
+              <div className="lg:col-span-4 space-y-4 lg:sticky lg:top-6">
+                {/* Identity Summary Card */}
+                <div className="bg-white rounded-3xl border border-line p-5 shadow-sm shadow-slate-900/[0.02]">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-16 h-16 rounded-2xl bg-brand-50 border border-brand-100 overflow-hidden flex items-center justify-center shrink-0">
+                      {isLoadingFoto ? (
+                        <Icon name="loader" className="w-5 h-5 text-brand-800 animate-spin" />
+                      ) : fotoDataUrl ? (
+                        <img src={fotoDataUrl} alt="Foto Profil" className="w-full h-full object-cover" />
+                      ) : (
+                        <Icon name="user" className="w-7 h-7 text-brand-800" />
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
+                        <Icon name="lock" className="w-3 h-3" /> Data Resmi
+                      </span>
+                      <h2 className="text-[16px] font-extrabold text-ink truncate mt-1">{formData.Nama || "-"}</h2>
+                      <p className="font-mono text-[12px] text-muted tabular-nums">
+                        {formData.NoAnggota} • {formData.Site || "-"}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Tab Selector (Horizontal pill bar on mobile, vertical menu on desktop) */}
+                <div className="bg-white rounded-2xl border border-line p-1.5 grid grid-cols-3 lg:grid-cols-1 gap-1.5">
+                  {tabs.map((t) => {
+                    const active = activeTab === t.id;
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => setActiveTab(t.id)}
+                        className={`flex items-center justify-center lg:justify-start gap-2.5 py-2.5 px-3.5 rounded-xl text-[13px] font-bold transition ${
+                          active
+                            ? "bg-brand-800 text-white shadow-sm"
+                            : "text-muted hover:bg-canvas hover:text-ink"
+                        }`}
+                      >
+                        <Icon name={t.icon} className="w-4 h-4 hidden sm:block" />
+                        <span>{t.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* RIGHT COLUMN: ACTIVE TAB CONTENT */}
+              <div className="lg:col-span-8">
+                {/* TAB 1: BIODATA */}
+                {activeTab === "biodata" && (
+                  <form onSubmit={handleSaveProfile} className="bg-white rounded-3xl border border-line p-5 sm:p-7 shadow-sm shadow-slate-900/[0.02] space-y-5 animate-fade">
+                    <div className="pb-4 border-b border-line">
+                      <h3 className="text-[17px] font-extrabold text-ink">Biodata & Kontak Pribadi</h3>
+                      <p className="text-[12.5px] text-muted mt-0.5">Nama resmi, Nomor Anggota, dan Site hanya dapat diubah oleh Admin Koperasi.</p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-[12.5px] font-bold text-ink mb-1.5">Tempat, Tanggal Lahir</label>
+                        <input
+                          type="text"
+                          value={formData.TempatTanggalLahir || ""}
+                          onChange={(e) => handleChange("TempatTanggalLahir", e.target.value)}
+                          placeholder="Contoh: Tabalong, 15 Agustus 1990"
+                          className="w-full h-11 px-3.5 bg-canvas rounded-xl border border-line text-[14px] focus:bg-white focus:border-brand-700 focus:ring-4 focus:ring-brand-700/10 outline-none transition"
+                        />
+                      </div>
+
+                      <div>
+                        <div className="flex items-center justify-between mb-1.5">
+                          <label className="text-[12.5px] font-bold text-ink">NIK (Nomor KTP)</label>
+                          <span className={`font-mono text-[11px] tabular-nums ${(formData.NoKTP || "").length === 16 ? "text-emerald-700 font-bold" : "text-muted"}`}>
+                            {(formData.NoKTP || "").length}/16
+                          </span>
+                        </div>
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          maxLength={16}
+                          value={formData.NoKTP || ""}
+                          onChange={(e) => handleChange("NoKTP", e.target.value)}
+                          placeholder="16 digit angka NIK"
+                          className="w-full h-11 px-3.5 bg-canvas rounded-xl border border-line font-mono text-[14px] tabular-nums focus:bg-white focus:border-brand-700 focus:ring-4 focus:ring-brand-700/10 outline-none transition"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[12.5px] font-bold text-ink mb-1.5">NPWP</label>
+                        <input
+                          type="text"
+                          value={formData.NPWP || ""}
+                          onChange={(e) => handleChange("NPWP", e.target.value)}
+                          placeholder="15 atau 16 digit NPWP"
+                          className="w-full h-11 px-3.5 bg-canvas rounded-xl border border-line font-mono text-[14px] tabular-nums focus:bg-white focus:border-brand-700 focus:ring-4 focus:ring-brand-700/10 outline-none transition"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[12.5px] font-bold text-ink mb-1.5">No. WhatsApp / HP</label>
+                        <input
+                          type="tel"
+                          inputMode="numeric"
+                          value={formData.NoHP || ""}
+                          onChange={(e) => handleChange("NoHP", e.target.value)}
+                          placeholder="081234567890"
+                          className="w-full h-11 px-3.5 bg-canvas rounded-xl border border-line font-mono text-[14px] tabular-nums focus:bg-white focus:border-brand-700 focus:ring-4 focus:ring-brand-700/10 outline-none transition"
+                        />
+                      </div>
+
+                      <div className="md:col-span-2">
+                        <label className="block text-[12.5px] font-bold text-ink mb-1.5">Alamat Email Aktif</label>
+                        <input
+                          type="email"
+                          value={formData.Email || ""}
+                          onChange={(e) => handleChange("Email", e.target.value)}
+                          placeholder="nama@perusahaan.com"
+                          className="w-full h-11 px-3.5 bg-canvas rounded-xl border border-line text-[14px] focus:bg-white focus:border-brand-700 focus:ring-4 focus:ring-brand-700/10 outline-none transition"
+                        />
+                      </div>
+
+                      <div className="md:col-span-2">
+                        <label className="block text-[12.5px] font-bold text-ink mb-1.5">Alamat Domisili Lengkap</label>
+                        <textarea
+                          rows={3}
+                          value={formData.Alamat || ""}
+                          onChange={(e) => handleChange("Alamat", e.target.value)}
+                          placeholder="Tuliskan alamat tempat tinggal saat ini..."
+                          className="w-full p-3.5 bg-canvas rounded-xl border border-line text-[14px] focus:bg-white focus:border-brand-700 focus:ring-4 focus:ring-brand-700/10 outline-none resize-none leading-relaxed transition"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="pt-2 flex justify-end">
+                      <button
+                        type="submit"
+                        disabled={isSaving}
+                        className="w-full sm:w-auto sm:min-w-[200px] h-11 px-6 rounded-xl hero-gradient hover:brightness-110 disabled:opacity-70 text-white text-[14px] font-bold flex items-center justify-center gap-2 shadow-sm transition"
+                      >
+                        {isSaving ? <><Icon name="loader" className="w-4 h-4 animate-spin" /> Menyimpan...</> : "Simpan Biodata"}
+                      </button>
+                    </div>
+                  </form>
+                )}
+
+                {/* TAB 2: REKENING */}
+                {activeTab === "rekening" && (
+                  <form onSubmit={handleSaveProfile} className="bg-white rounded-3xl border border-line p-5 sm:p-7 shadow-sm shadow-slate-900/[0.02] space-y-5 animate-fade">
+                    <div className="flex items-start gap-3.5 pb-4 border-b border-line">
+                      <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                        <Icon name="landmark" className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h3 className="text-[17px] font-extrabold text-ink">Rekening Bank Pribadi</h3>
+                        <p className="text-[12.5px] text-muted mt-0.5">
+                          Digunakan untuk pencairan pinjaman dan penarikan simpanan sukarela. Pastikan atas nama Anda sendiri.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-[12.5px] font-bold text-ink mb-1.5">Pilih Bank</label>
+                        <select
+                          value={bankSelect}
+                          onChange={(e) => handleBankSelectChange(e.target.value)}
+                          className="w-full h-11 px-3.5 bg-canvas rounded-xl border border-line text-[14px] text-ink focus:bg-white focus:border-brand-700 focus:ring-4 focus:ring-brand-700/10 outline-none transition"
+                        >
+                          <option value="">— Pilih Bank —</option>
+                          {BANK_OPTIONS.map((b) => (
+                            <option key={b} value={b}>{b}</option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-[12.5px] font-bold text-ink mb-1.5">Nomor Rekening</label>
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          value={formData.NoRekening || ""}
+                          onChange={(e) => handleChange("NoRekening", e.target.value)}
+                          placeholder="Hanya angka tanpa spasi"
+                          className="w-full h-11 px-3.5 bg-canvas rounded-xl border border-line font-mono text-[15px] tabular-nums focus:bg-white focus:border-brand-700 focus:ring-4 focus:ring-brand-700/10 outline-none transition"
+                        />
+                      </div>
+
+                      {bankSelect === "Lainnya" && (
+                        <div className="md:col-span-2">
+                          <label className="block text-[12.5px] font-bold text-ink mb-1.5">Tulis Nama Bank Lainnya</label>
+                          <input
+                            type="text"
+                            value={formData.NamaBank || ""}
+                            onChange={(e) => handleChange("NamaBank", e.target.value)}
+                            placeholder="Contoh: CIMB Niaga, Bank Danamon"
+                            className="w-full h-11 px-3.5 bg-canvas rounded-xl border border-line text-[14px] focus:bg-white focus:border-brand-700 outline-none"
+                          />
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="pt-2 flex justify-end">
+                      <button
+                        type="submit"
+                        disabled={isSaving}
+                        className="w-full sm:w-auto sm:min-w-[200px] h-11 px-6 rounded-xl hero-gradient hover:brightness-110 disabled:opacity-70 text-white text-[14px] font-bold flex items-center justify-center gap-2 shadow-sm transition"
+                      >
+                        {isSaving ? <><Icon name="loader" className="w-4 h-4 animate-spin" /> Menyimpan...</> : "Simpan Rekening"}
+                      </button>
+                    </div>
+                  </form>
+                )}
+
+                {/* TAB 3: DOKUMEN PRIVAT */}
+                {activeTab === "dokumen" && (
+                  <div className="space-y-4 animate-fade">
+                    <div className="bg-emerald-50 border border-emerald-200/80 rounded-2xl px-4 py-3 flex items-center gap-3 text-[12.5px] text-emerald-900">
+                      <Icon name="shield" className="w-5 h-5 text-emerald-600 shrink-0" />
+                      <span>Seluruh foto profil & KTP tersimpan <strong>Privat</strong> dan hanya dimuat melalui sesi terautentikasi Anda.</span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {/* Foto Profil */}
+                      <div className="bg-white rounded-3xl border border-line p-5 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between mb-3">
+                            <h3 className="text-[15px] font-extrabold text-ink">Foto Profil</h3>
+                            <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${formData.hasFoto ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-muted"}`}>
+                              {formData.hasFoto ? "Tersedia" : "Belum ada"}
+                            </span>
+                          </div>
+                          <div className="w-full h-44 rounded-2xl bg-canvas border border-line overflow-hidden flex items-center justify-center mb-4">
+                            {uploading.Foto || isLoadingFoto ? (
+                              <Icon name="loader" className="w-6 h-6 text-brand-800 animate-spin" />
+                            ) : fotoDataUrl ? (
+                              <img src={fotoDataUrl} alt="Foto Profil" className="w-full h-full object-contain" />
+                            ) : (
+                              <div className="text-center text-muted">
+                                <Icon name="user" className="w-10 h-10 mx-auto text-slate-300 mb-1" />
+                                <span className="text-[12px]">Belum ada foto profil</span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          disabled={uploading.Foto}
+                          onClick={() => fotoInputRef.current?.click()}
+                          className="w-full h-11 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 text-[13px] font-bold inline-flex items-center justify-center gap-2 transition"
+                        >
+                          <Icon name="upload" className="w-4 h-4" />
+                          {uploading.Foto ? "Mengunggah..." : formData.hasFoto ? "Ganti Foto Profil" : "Unggah Foto Profil"}
+                        </button>
+                        <input ref={fotoInputRef} type="file" className="hidden" accept="image/jpeg,image/png,image/webp" onChange={(e) => handleFileUpload(e, "Foto")} />
+                      </div>
+
+                      {/* Foto KTP */}
+                      <div className="bg-white rounded-3xl border border-line p-5 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between mb-3">
+                            <h3 className="text-[15px] font-extrabold text-ink">Foto KTP Asli</h3>
+                            <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${formData.hasKTP ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>
+                              {formData.hasKTP ? "Terunggah" : "Belum ada"}
+                            </span>
+                          </div>
+
+                          <div className="w-full h-44 rounded-2xl bg-canvas border border-line overflow-hidden flex items-center justify-center mb-4">
+                            {uploading.KTP || isLoadingKtp ? (
+                              <div className="flex flex-col items-center gap-2 text-muted text-[12px]">
+                                <Icon name="loader" className="w-6 h-6 text-brand-800 animate-spin" />
+                                <span>{uploading.KTP ? "Mengunggah KTP..." : "Memuat dokumen privat..."}</span>
+                              </div>
+                            ) : formData.hasKTP ? (
+                              revealKtp && ktpDataUrl ? (
+                                <img src={ktpDataUrl} alt="Foto KTP" className="w-full h-full object-contain" />
+                              ) : (
+                                <div className="text-center px-4">
+                                  <div className="w-11 h-11 rounded-2xl bg-white border border-line text-brand-800 flex items-center justify-center mx-auto mb-2 shadow-sm">
+                                    <Icon name="idCard" className="w-5 h-5" />
+                                  </div>
+                                  <p className="text-[12.5px] font-bold text-ink">Pratinjau KTP Disembunyikan</p>
+                                  <p className="text-[11px] text-muted mt-0.5">Klik "Lihat KTP" untuk membuka</p>
+                                </div>
+                              )
+                            ) : (
+                              <div className="text-center text-muted px-4">
+                                <Icon name="idCard" className="w-10 h-10 mx-auto text-slate-300 mb-1" />
+                                <span className="text-[12px]">Unggah KTP asli yang terbaca jelas</span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        {formData.hasKTP ? (
+                          <div className="grid grid-cols-2 gap-2.5">
+                            <button
+                              type="button"
+                              onClick={handleToggleRevealKtp}
+                              className="h-11 rounded-xl border border-line bg-white hover:bg-canvas text-[12.5px] font-bold text-ink inline-flex items-center justify-center gap-1.5 transition"
+                            >
+                              <Icon name={revealKtp ? "eyeOff" : "eye"} className="w-4 h-4 text-muted" />
+                              {revealKtp ? "Tutup" : "Lihat KTP"}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={uploading.KTP}
+                              onClick={() => ktpInputRef.current?.click()}
+                              className="h-11 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 text-[12.5px] font-bold inline-flex items-center justify-center gap-1.5 transition"
+                            >
+                              <Icon name="upload" className="w-4 h-4" />
+                              Ganti
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={uploading.KTP}
+                            onClick={() => ktpInputRef.current?.click()}
+                            className="w-full h-11 rounded-xl hero-gradient hover:brightness-110 text-white text-[13px] font-bold inline-flex items-center justify-center gap-2 shadow-sm transition"
+                          >
+                            <Icon name="upload" className="w-4 h-4" />
+                            {uploading.KTP ? "Mengunggah..." : "Unggah Foto KTP"}
+                          </button>
+                        )}
+                        <input ref={ktpInputRef} type="file" className="hidden" accept="image/jpeg,image/png,image/webp" onChange={(e) => handleFileUpload(e, "KTP")} />
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    // =========================================================================
+    // SETTINGS SCREEN
+    // =========================================================================
+    const SettingsScreen = ({ session, fotoDataUrl, onOpenPasswordModal, onLogout }) => {
+      const [isLoggingOut, setIsLoggingOut] = useState(false);
+      const u = session.userData;
+
+      const handleLogoutClick = async () => {
+        setIsLoggingOut(true);
+        await onLogout();
+      };
+
+      return (
+        <div className="pb-24 lg:pb-10 animate-fade">
+          <div className="hero-gradient topo-overlay text-white px-5 lg:px-8 pt-6 pb-8">
+            <div className="max-w-[1160px] mx-auto">
+              <h1 className="text-[22px] lg:text-[26px] font-extrabold tracking-tight">Pengaturan Akun</h1>
+              <p className="text-[13.5px] text-sky-100/90 mt-1">Kelola kata sandi, privasi dokumen, dan sesi login Anda.</p>
+            </div>
+          </div>
+
+          <div className="max-w-[1160px] mx-auto px-5 lg:px-8 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Left: Security */}
+            <div className="lg:col-span-7 space-y-4">
+              <div className="bg-white rounded-3xl border border-line overflow-hidden shadow-sm shadow-slate-900/[0.02]">
+                <div className="px-5 py-4 border-b border-line">
+                  <h2 className="text-[14px] font-extrabold text-ink">Keamanan & Privasi</h2>
+                </div>
+
+                <button
+                  onClick={onOpenPasswordModal}
+                  className="w-full px-5 py-4 flex items-center justify-between hover:bg-canvas transition text-left border-b border-line"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-800 flex items-center justify-center shrink-0">
+                      <Icon name="key" className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-[14px] font-bold text-ink">Ubah Kata Sandi</p>
+                      <p className={`text-[12px] mt-0.5 ${session.mustChangePassword ? "text-amber-700 font-semibold" : "text-muted"}`}>
+                        {session.mustChangePassword ? "Masih menggunakan sandi bawaan — segera ubah" : "Sandi tersimpan terenkripsi (SHA-256)"}
+                      </p>
+                    </div>
+                  </div>
+                  <Icon name="chevronRight" className="w-5 h-5 text-slate-400" />
+                </button>
+
+                <div className="px-5 py-4 flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                    <Icon name="shield" className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-[14px] font-bold text-ink">Proteksi Sesi & Dokumen Privat</p>
+                    <p className="text-[12.5px] text-muted mt-0.5 leading-relaxed">
+                      Sesi login berakhir otomatis setelah 30 menit tidak aktif. Foto profil dan KTP disimpan secara privat di server koperasi dan tidak dapat dibuka lewat link publik.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Account Summary, Help & Logout */}
+            <div className="lg:col-span-5 space-y-4">
+              <div className="bg-white rounded-3xl border border-line p-5 flex items-center gap-3.5">
+                <div className="w-14 h-14 rounded-2xl bg-brand-50 border border-brand-100 overflow-hidden flex items-center justify-center shrink-0">
+                  {fotoDataUrl ? (
+                    <img src={fotoDataUrl} alt="Foto" className="w-full h-full object-cover" />
+                  ) : (
+                    <Icon name="user" className="w-6 h-6 text-brand-800" />
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[15px] font-extrabold text-ink truncate">{u?.Nama || "-"}</p>
+                  <p className="font-mono text-[12px] text-muted tabular-nums mt-0.5">ID {u?.NoAnggota} • {u?.Site || "-"}</p>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-3xl border border-line p-5 flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                  <Icon name="help" className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-[14px] font-bold text-ink">Bantuan Pengurus Kopkar AKM</p>
+                  <p className="text-[12.5px] text-muted mt-0.5 leading-relaxed">
+                    Untuk perubahan data resmi (Nama Lengkap, Nomor Anggota, atau mutasi Unit Site), silakan hubungi Admin / Pengurus Koperasi.
+                  </p>
+                  {ADMIN_WA_NUMBER && (
+                    <a
+                      href={`https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(`Halo Admin Kopkar AKM, saya ${u?.Nama} (${u?.NoAnggota}) ingin menanyakan pembaruan data.`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 mt-2.5 text-[12.5px] font-bold text-emerald-700 hover:underline"
+                    >
+                      Hubungi via WhatsApp <Icon name="arrowUpRight" className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <button
+                onClick={handleLogoutClick}
+                disabled={isLoggingOut}
+                className="w-full h-12 rounded-2xl bg-white border border-red-200 text-red-600 hover:bg-red-50 text-[14px] font-bold flex items-center justify-center gap-2 transition"
+              >
+                {isLoggingOut ? (
+                  <Icon name="loader" className="w-4 h-4 animate-spin" />
+                ) : (
+                  <>
+                    <Icon name="logout" className="w-4 h-4" />
+                    <span>Keluar dari Akun</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    // =========================================================================
+    // ROOT APP
+    // =========================================================================
+    function App() {
+      const [session, setSession] = useState(null);
+      const [screen, setScreen] = useState("login");
+      const [profileTab, setProfileTab] = useState("biodata");
+      const [toast, setToast] = useState(null);
+      const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+
+      const [fotoDataUrl, setFotoDataUrl] = useState("");
+      const [ktpDataUrl, setKtpDataUrl] = useState("");
+      const [isLoadingFoto, setIsLoadingFoto] = useState(false);
+      const [isLoadingKtp, setIsLoadingKtp] = useState(false);
+
+      const toastTimerRef = useRef(null);
+      const showToast = (message, type = "info") => {
+        if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+        setToast({ message, type, id: Date.now() });
+        toastTimerRef.current = setTimeout(() => setToast(null), 3600);
+      };
+
+      const clearSessionState = () => {
+        setSession(null);
+        setFotoDataUrl("");
+        setKtpDataUrl("");
+        setIsPasswordModalOpen(false);
+        setScreen("login");
+      };
+
+      const handleSessionExpired = (msg) => {
+        clearSessionState();
+        showToast(msg || "Sesi kedaluwarsa. Silakan login kembali.", "warning");
+      };
+
+      const fetchPrivateFile = async (sess, fileType) => {
+        if (!sess?.token || !sess?.userData?.NoAnggota) return;
+        const setLoader = fileType === "Foto" ? setIsLoadingFoto : setIsLoadingKtp;
+        const setData = fileType === "Foto" ? setFotoDataUrl : setKtpDataUrl;
+
+        setLoader(true);
+        try {
+          const res = await apiCall({
+            action: "getFile",
+            token: sess.token,
+            NoAnggota: sess.userData.NoAnggota,
+            fileType
+          });
+          if (res.code === "UNAUTHORIZED") return handleSessionExpired(res.message);
+          if (res.status === "success" && res.dataUrl) {
+            setData(res.dataUrl);
+          }
+        } catch (err) {
+          // fallback silently to default icon
+        } finally {
+          setLoader(false);
+        }
+      };
+
+      const handleLoginSuccess = (newSession) => {
+        setSession(newSession);
+        setScreen("dashboard");
+
+        if (newSession.userData?.hasFoto) {
+          fetchPrivateFile(newSession, "Foto");
+        }
+        if (newSession.mustChangePassword) {
+          setTimeout(() => setIsPasswordModalOpen(true), 450);
+        }
+      };
+
+      const handleLogout = async () => {
+        if (session?.token) {
+          try {
+            await apiCall({ action: "logout", token: session.token });
+          } catch (e) {}
+        }
+        clearSessionState();
+        showToast("Anda telah keluar dari portal.", "info");
+      };
+
+      const handleOpenProfileTab = (tab) => {
+        setProfileTab(tab || "biodata");
+        setScreen("profile");
+      };
+
+      const handleUpdateUserData = (updatedFields) => {
+        setSession(prev => prev ? { ...prev, userData: { ...prev.userData, ...updatedFields } } : prev);
+      };
+
+      const handleFileUploaded = (fileType, dataUrl) => {
+        if (fileType === "Foto") {
+          setFotoDataUrl(dataUrl);
+          handleUpdateUserData({ hasFoto: true });
+        } else {
+          setKtpDataUrl(dataUrl);
+          handleUpdateUserData({ hasKTP: true });
+        }
+      };
+
+      return (
+        <div className="min-h-screen w-full bg-canvas">
+          <Toast key={toast?.id} toast={toast} />
+
+          {!session || screen === "login" ? (
+            <LoginScreen onLoginSuccess={handleLoginSuccess} showToast={showToast} />
+          ) : (
+            <div className="min-h-screen flex">
+              <DesktopSidebar
+                activeScreen={screen}
+                onNavigate={setScreen}
+                userData={session.userData}
+                fotoDataUrl={fotoDataUrl}
+                onLogout={handleLogout}
+              />
+
+              <main className="flex-1 lg:pl-[264px] min-w-0">
+                {screen === "dashboard" && (
+                  <DashboardScreen
+                    session={session}
+                    fotoDataUrl={fotoDataUrl}
+                    isLoadingFoto={isLoadingFoto}
+                    onNavigate={setScreen}
+                    onOpenProfileTab={handleOpenProfileTab}
+                    onOpenPasswordModal={() => setIsPasswordModalOpen(true)}
+                  />
+                )}
+
+                {screen === "services" && <ServicesScreen />}
+
+                {screen === "profile" && (
+                  <ProfileScreen
+                    session={session}
+                    initialTab={profileTab}
+                    fotoDataUrl={fotoDataUrl}
+                    ktpDataUrl={ktpDataUrl}
+                    isLoadingFoto={isLoadingFoto}
+                    isLoadingKtp={isLoadingKtp}
+                    onLoadKtp={() => fetchPrivateFile(session, "KTP")}
+                    onUpdateUserData={handleUpdateUserData}
+                    onFileUploaded={handleFileUploaded}
+                    showToast={showToast}
+                    onSessionExpired={handleSessionExpired}
+                  />
+                )}
+
+                {screen === "settings" && (
+                  <SettingsScreen
+                    session={session}
+                    fotoDataUrl={fotoDataUrl}
+                    onOpenPasswordModal={() => setIsPasswordModalOpen(true)}
+                    onLogout={handleLogout}
+                  />
+                )}
+              </main>
+
+              <MobileBottomNav activeScreen={screen} onNavigate={setScreen} />
+
+              <PasswordModal
+                isOpen={isPasswordModalOpen}
+                isForced={Boolean(session.mustChangePassword)}
+                onClose={() => setIsPasswordModalOpen(false)}
+                session={session}
+                onPasswordChanged={() => setSession(prev => prev ? { ...prev, mustChangePassword: false } : prev)}
+                showToast={showToast}
+                onSessionExpired={handleSessionExpired}
+              />
+            </div>
+          )}
         </div>
       );
     }
 
-    const root = ReactDOM.createRoot(document.getElementById('root'));
-    root.render(<App />);
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
   </script>
 </body>
 </html>
