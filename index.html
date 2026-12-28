@@ -454,20 +454,33 @@
       }
     }
 
-    async function submitGasForm(url, { body, contentType }) {
+    async function submitGasForm(url, { body, contentType, opaqueLegacy = false }) {
       if (!navigator.onLine) {
         throw new Error("Perangkat sedang offline. Data belum terkirim ke server.");
       }
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 25000);
       try {
+        if (opaqueLegacy) {
+          // Endpoint GAS lama (#8, #9, #12) memakai mode no-cors tunggal agar tidak pernah
+          // mengirim POST ganda (baris duplikat di Google Sheets), namun tetap melempar error
+          // bila offline, DNS gagal, atau timeout.
+          await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": contentType },
+            body,
+            signal: controller.signal
+          });
+          return { verified: false };
+        }
+
         const res = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": contentType },
           body,
           signal: controller.signal
         });
-        clearTimeout(timeoutId);
         if (!res.ok) {
           throw new Error(`Server menolak pengajuan (HTTP ${res.status}).`);
         }
@@ -485,40 +498,36 @@
           throw parseErr;
         }
       } catch (err) {
-        clearTimeout(timeoutId);
         if (err.name === "AbortError") {
           throw new Error("Koneksi ke server melebihi batas waktu. Coba kirim ulang.");
         }
-        if (err instanceof TypeError && navigator.onLine) {
-          await fetch(url, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": contentType },
-            body
-          });
-          return { verified: false };
-        }
         throw err;
+      } finally {
+        clearTimeout(timeoutId);
       }
     }
 
-    function compressImageFile(file, { maxDim = 1000, quality = 0.78, maxBytes = 5 * 1024 * 1024 } = {}) {
+    function compressImageFile(file, { maxDim = 1000, quality = 0.78, maxBytes = 25 * 1024 * 1024 } = {}) {
       return new Promise((resolve, reject) => {
         if (!file) return reject(new Error("Tidak ada berkas yang dipilih."));
-        if (!file.type || !file.type.startsWith("image/")) {
+        const mime = (file.type || "").toLowerCase();
+        const name = (file.name || "").toLowerCase();
+        const hasImageExt = /\.(jpe?g|png|webp|gif|bmp|jfif|heic|heif|avif)$/.test(name);
+        // Beberapa kamera ponsel Android mengembalikan file.type kosong ("") atau application/octet-stream
+        if (mime && !mime.startsWith("image/") && mime !== "application/octet-stream" && !hasImageExt) {
           return reject(new Error("Berkas harus berupa gambar (JPG, PNG, atau WebP)."));
         }
         if (file.size > maxBytes) {
-          return reject(new Error("Ukuran file maksimal 5 MB."));
+          return reject(new Error("Ukuran foto mentah maksimal 25 MB."));
         }
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error("Gagal membaca berkas gambar."));
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onerror = () => reject(new Error("Gambar rusak atau tidak didukung browser."));
-          img.onload = () => {
+
+        const encodeFromImage = (img) => {
+          try {
             const canvas = document.createElement("canvas");
             let { width, height } = img;
+            if (!width || !height) {
+              return reject(new Error("Dimensi gambar tidak valid."));
+            }
             if (width > height && width > maxDim) {
               height = Math.round(height * (maxDim / width));
               width = maxDim;
@@ -533,10 +542,38 @@
             ctx.fillRect(0, 0, width, height);
             ctx.drawImage(img, 0, 0, width, height);
             resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.src = ev.target.result;
+          } catch (canvasErr) {
+            reject(new Error("Gagal memproses foto di perangkat ini. Coba pilih foto lain."));
+          }
         };
-        reader.readAsDataURL(file);
+
+        const loadViaFileReader = () => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("Gagal membaca berkas gambar."));
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("Format foto tidak didukung browser (jika HEIC/RAW, ubah ke JPG/PNG atau ambil lewat galeri)."));
+            img.onload = () => encodeFromImage(img);
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        };
+
+        if (typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+          const objectUrl = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            URL.revokeObjectURL(objectUrl);
+            encodeFromImage(img);
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            loadViaFileReader();
+          };
+          img.src = objectUrl;
+        } else {
+          loadViaFileReader();
+        }
       });
     }
 
@@ -717,6 +754,11 @@
 
     const AccessibleModal = ({ isOpen, onClose, dismissible = true, labelledBy, maxWidth = "max-w-[440px]", children }) => {
       const dialogRef = useRef(null);
+      const onCloseRef = useRef(onClose);
+
+      useEffect(() => {
+        onCloseRef.current = onClose;
+      }, [onClose]);
 
       useEffect(() => {
         if (!isOpen) return;
@@ -728,9 +770,9 @@
         const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
         const onKeyDown = (e) => {
-          if (e.key === "Escape" && dismissible && onClose) {
+          if (e.key === "Escape" && dismissible && onCloseRef.current) {
             e.preventDefault();
-            onClose();
+            onCloseRef.current();
             return;
           }
           if (e.key === "Tab" && dialogRef.current) {
@@ -758,14 +800,14 @@
           document.body.style.overflow = prevOverflow;
           if (prevFocus && typeof prevFocus.focus === "function") prevFocus.focus();
         };
-      }, [isOpen, dismissible, onClose]);
+      }, [isOpen, dismissible]);
 
       if (!isOpen) return null;
 
       return (
         <div
           className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
-          onClick={() => dismissible && onClose && onClose()}
+          onClick={() => dismissible && onCloseRef.current && onCloseRef.current()}
         >
           <div
             ref={dialogRef}
@@ -785,9 +827,16 @@
     const SignaturePad = ({ onChange, fillWhite = false, placeholder = "Goreskan tanda tangan Anda di kertas putih ini", resetSignal = 0, error }) => {
       const canvasRef = useRef(null);
       const drawingRef = useRef(false);
+      const pointerIdRef = useRef(null);
+      const onChangeRef = useRef(onChange);
+      const mountedRef = useRef(false);
       const [hasStroke, setHasStroke] = useState(false);
 
-      const resetCanvas = useCallback(() => {
+      useEffect(() => {
+        onChangeRef.current = onChange;
+      }, [onChange]);
+
+      const prepareCanvas = useCallback((notifyClear = true) => {
         const canvas = canvasRef.current;
         if (!canvas) return;
         const ctx = canvas.getContext("2d");
@@ -796,82 +845,115 @@
           ctx.fillStyle = "#ffffff";
           ctx.fillRect(0, 0, canvas.width, canvas.height);
         }
-        ctx.lineWidth = 3;
+        ctx.lineWidth = 3.2;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         ctx.strokeStyle = "#0F172A";
+        ctx.fillStyle = "#0F172A";
+        drawingRef.current = false;
+        pointerIdRef.current = null;
         setHasStroke(false);
-        onChange && onChange(null);
-      }, [fillWhite, onChange]);
+        if (notifyClear && onChangeRef.current) onChangeRef.current(null);
+      }, [fillWhite]);
 
-      useEffect(() => { resetCanvas(); }, [resetSignal, resetCanvas]);
+      // Inisialisasi sekali saat mount, dan hanya reset ulang saat resetSignal berubah
+      useEffect(() => {
+        const shouldNotify = mountedRef.current;
+        mountedRef.current = true;
+        prepareCanvas(shouldNotify);
+      }, [resetSignal, prepareCanvas]);
 
       const getCoords = (e) => {
         const canvas = canvasRef.current;
         const rect = canvas.getBoundingClientRect();
-        const scaleX = canvas.width / rect.width;
-        const scaleY = canvas.height / rect.height;
-        const pt = e.touches && e.touches.length > 0 ? e.touches[0] : e;
-        return { x: (pt.clientX - rect.left) * scaleX, y: (pt.clientY - rect.top) * scaleY };
+        const scaleX = rect.width ? canvas.width / rect.width : 1;
+        const scaleY = rect.height ? canvas.height / rect.height : 1;
+        return { x: (e.clientX - rect.left) * scaleX, y: (e.clientY - rect.top) * scaleY };
       };
 
       const start = (e) => {
-        if (e.cancelable) e.preventDefault();
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        if (typeof canvas.setPointerCapture === "function") {
+          try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        pointerIdRef.current = e.pointerId;
         drawingRef.current = true;
         setHasStroke(true);
-        const ctx = canvasRef.current.getContext("2d");
+        const ctx = canvas.getContext("2d");
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#0F172A";
+        ctx.fillStyle = "#0F172A";
         const { x, y } = getCoords(e);
+        ctx.beginPath();
+        ctx.arc(x, y, 1.6, 0, Math.PI * 2);
+        ctx.fill();
         ctx.beginPath();
         ctx.moveTo(x, y);
       };
 
       const move = (e) => {
         if (!drawingRef.current) return;
-        if (e.cancelable) e.preventDefault();
-        const ctx = canvasRef.current.getContext("2d");
+        if (pointerIdRef.current !== null && e.pointerId !== pointerIdRef.current) return;
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
         const { x, y } = getCoords(e);
         ctx.lineTo(x, y);
         ctx.stroke();
       };
 
-      const end = () => {
+      const end = (e) => {
         if (!drawingRef.current) return;
-        drawingRef.current = false;
+        if (pointerIdRef.current !== null && e && e.pointerId !== undefined && e.pointerId !== pointerIdRef.current) return;
         const canvas = canvasRef.current;
+        drawingRef.current = false;
+        if (canvas && e && e.pointerId !== undefined && typeof canvas.releasePointerCapture === "function") {
+          try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+        pointerIdRef.current = null;
+        if (!canvas) return;
         canvas.getContext("2d").beginPath();
-        onChange && onChange(canvas.toDataURL("image/png"));
+        onChangeRef.current && onChangeRef.current(canvas.toDataURL("image/png"));
       };
 
       return (
         <div>
-          <div className="flex items-center justify-between mb-2">
+          <div className="flex items-center justify-between mb-2 gap-2">
             <span className="text-[12.5px] font-semibold text-slate-200 flex items-center gap-1.5">
               <Icon name="pen" className="w-4 h-4 text-gp-cyan" />
               Tanda Tangan Digital <span className="text-red-400" aria-hidden="true">*</span>
             </span>
-            <button
-              type="button"
-              onClick={resetCanvas}
-              className="text-[11.5px] font-semibold text-red-300 bg-red-500/15 hover:bg-red-500/25 border border-red-400/30 px-2.5 py-1 rounded-full transition"
-            >
-              Ulangi
-            </button>
+            <div className="flex items-center gap-2">
+              {hasStroke && (
+                <span className="text-[11px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 rounded-full">
+                  Terisi
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => prepareCanvas(true)}
+                className="text-[11.5px] font-semibold text-red-300 bg-red-500/15 hover:bg-red-500/25 border border-red-400/30 px-2.5 py-1 rounded-full transition"
+              >
+                Ulangi
+              </button>
+            </div>
           </div>
           {/* Kanvas putih bersih agar tanda tangan terbaca tajam saat dicetak A4 */}
-          <div className={`border-2 border-dashed rounded-2xl bg-white overflow-hidden relative h-[170px] ${error ? "border-red-400" : "border-slate-400/60"}`}>
+          <div className={`border-2 border-dashed rounded-2xl bg-white overflow-hidden relative h-[170px] select-none ${error ? "border-red-400" : hasStroke ? "border-emerald-400/70" : "border-slate-400/60"}`}>
             <canvas
               ref={canvasRef}
               width={600}
               height={220}
               aria-label="Area tanda tangan digital pemohon"
-              className="sig-canvas w-full h-full relative z-10"
-              onMouseDown={start}
-              onMouseMove={move}
-              onMouseUp={end}
-              onMouseLeave={end}
-              onTouchStart={start}
-              onTouchMove={move}
-              onTouchEnd={end}
+              className="sig-canvas w-full h-full relative z-10 block"
+              onPointerDown={start}
+              onPointerMove={move}
+              onPointerUp={end}
+              onPointerCancel={end}
             />
             {!hasStroke && (
               <div className="absolute inset-0 flex items-center justify-center text-[12px] text-slate-500 pointer-events-none z-0 px-4 text-center">
@@ -1396,29 +1478,16 @@
                   </span>
                   <button
                     type="button"
-                    onClick={() => setShowHelp(!showHelp)}
+                    onClick={() => {
+                      setShowHelp(v => !v);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
                     aria-expanded={showHelp}
                     className="font-bold text-gp-cyan hover:underline"
                   >
                     Lupa sandi?
                   </button>
                 </div>
-
-                {showHelp && (
-                  <div className="mt-3 bg-gp-tile border border-white/10 rounded-2xl p-3.5 text-[12.5px] text-slate-200 leading-relaxed space-y-2">
-                    <p>
-                      Hubungi <strong>Admin Kopkar AKM</strong> dengan menyebutkan <strong>Nomor Anggota</strong> untuk reset kata sandi.
-                    </p>
-                    <a
-                      href={`https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent("Halo Admin Kopkar AKM, saya butuh bantuan reset sandi portal AKM Connect.")}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-emerald-400 font-bold hover:underline"
-                    >
-                      Hubungi Admin via WhatsApp <Icon name="arrowUpRight" className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                )}
               </div>
 
               {/* Right Column: Akses Cepat & Info Layanan (GoPay Stacked Card Style) */}
@@ -2218,6 +2287,7 @@
       const [mulaiBulan, setMulaiBulan] = useState("");
 
       const [foto, setFoto] = useState(fotoDataUrl || null);
+      const [isProcessingFoto, setIsProcessingFoto] = useState(false);
       const [ttd, setTtd] = useState(null);
       const [sigResetKey, setSigResetKey] = useState(0);
       const [errors, setErrors] = useState({});
@@ -2236,14 +2306,18 @@
       };
 
       const handleUploadFoto = async (e) => {
-        const file = e.target.files?.[0];
-        e.target.value = "";
+        const inputEl = e.target;
+        const file = inputEl.files?.[0];
         if (!file) return;
+        setIsProcessingFoto(true);
         try {
           const compressed = await compressImageFile(file);
           setFoto(compressed);
         } catch (err) {
-          showToast(err.message, "warning");
+          showToast(err.message || "Gagal memproses foto.", "warning");
+        } finally {
+          setIsProcessingFoto(false);
+          if (inputEl) inputEl.value = "";
         }
       };
 
@@ -2308,7 +2382,8 @@
         try {
           const res = await submitGasForm(GAS_TABUNGAN_URL, {
             contentType: "text/plain;charset=utf-8",
-            body: JSON.stringify(payload)
+            body: JSON.stringify(payload),
+            opaqueLegacy: true
           });
           setHasSubmitted(true);
           showToast(
@@ -2480,13 +2555,18 @@
                   )}
                 </div>
                 <div className="border-2 border-dashed border-white/15 rounded-2xl bg-gp-input p-4 min-h-[170px] flex flex-col items-center justify-center gap-2.5">
-                  {foto ? (
+                  {isProcessingFoto ? (
+                    <div className="flex flex-col items-center gap-2 text-gp-sub">
+                      <Icon name="loader" className="w-6 h-6 text-gp-cyan animate-spin" />
+                      <span className="text-[12px] font-semibold">Memproses foto...</span>
+                    </div>
+                  ) : foto ? (
                     <>
                       <img src={foto} alt="Pratinjau pas foto" className="h-24 w-auto rounded-xl border border-white/15 object-cover" />
                       <div className="flex items-center gap-3">
                         <label className="text-[12px] font-bold text-gp-cyan hover:underline cursor-pointer">
                           Ganti Foto
-                          <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={handleUploadFoto} />
+                          <input type="file" accept="image/*" className="hidden" onChange={handleUploadFoto} />
                         </label>
                         <button type="button" onClick={() => setFoto(null)} className="text-[12px] font-bold text-red-400 hover:underline">Hapus</button>
                       </div>
@@ -2494,8 +2574,8 @@
                   ) : (
                     <label className="cursor-pointer text-center flex flex-col items-center gap-1.5 text-gp-sub hover:text-white">
                       <Icon name="upload" className="w-6 h-6" />
-                      <span className="text-[12.5px] font-semibold underline">Unggah Pas Foto (Maks. 5 MB)</span>
-                      <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={handleUploadFoto} />
+                      <span className="text-[12.5px] font-semibold underline">Unggah Pas Foto (Otomatis Kompresi)</span>
+                      <input type="file" accept="image/*" className="hidden" onChange={handleUploadFoto} />
                     </label>
                   )}
                 </div>
@@ -2549,11 +2629,14 @@
       const [terbilangTxt, setTerbilangTxt] = useState("-");
 
       const [foto, setFoto] = useState(fotoDataUrl || null);
+      const [isProcessingFoto, setIsProcessingFoto] = useState(false);
       const [ttd, setTtd] = useState(null);
       const [sigResetKey, setSigResetKey] = useState(0);
       const [errors, setErrors] = useState({});
       const [isSubmitting, setIsSubmitting] = useState(false);
       const [hasSubmitted, setHasSubmitted] = useState(false);
+      const fileGalleryRef = useRef(null);
+      const fileCameraRef = useRef(null);
 
       useEffect(() => { if (fotoDataUrl && !foto) setFoto(fotoDataUrl); }, [fotoDataUrl]);
 
@@ -2561,7 +2644,7 @@
 
       const handleNominalInput = (val) => {
         clearError("nominal");
-        const digits = val.replace(/[^0-9]/g, "");
+        const digits = val.replace(/[^0-9]/g, "").slice(0, 12);
         if (digits) {
           setNominalFmt(parseInt(digits, 10).toLocaleString("id-ID"));
           setTerbilangTxt(`(${angkaKeTerbilang(digits).toLowerCase()} rupiah)`);
@@ -2572,15 +2655,20 @@
       };
 
       const handleUploadFoto = async (e) => {
-        const file = e.target.files?.[0];
-        e.target.value = "";
+        const inputEl = e.target;
+        const file = inputEl.files?.[0];
         if (!file) return;
+        setIsProcessingFoto(true);
         try {
           const compressed = await compressImageFile(file);
           setFoto(compressed);
           clearError("foto");
+          showToast("Foto berhasil dipasang pada formulir.", "success");
         } catch (err) {
-          showToast(err.message, "warning");
+          showToast(err.message || "Gagal memproses foto.", "warning");
+        } finally {
+          setIsProcessingFoto(false);
+          if (inputEl) inputEl.value = "";
         }
       };
 
@@ -2593,6 +2681,7 @@
         }
         if (onLoadKtp) {
           const loaded = await onLoadKtp();
+          if (loaded === false) return; // Sesi kedaluwarsa sudah ditangani
           if (loaded) {
             setFoto(loaded);
             clearError("foto");
@@ -2600,6 +2689,20 @@
           } else {
             showToast("Gagal memuat foto KTP dari server.", "error");
           }
+        }
+      };
+
+      const handleReset = () => {
+        setNominalFmt("");
+        setTerbilangTxt("-");
+        setErrors({});
+        setSigResetKey(k => k + 1);
+        setHasSubmitted(false);
+        if (isGuest) {
+          setNama(""); setNik(""); setNoAnggota(""); setLokasi(""); setHp("");
+          setBank(""); setRekening(""); setFoto(null);
+        } else {
+          setFoto(fotoDataUrl || null);
         }
       };
 
@@ -2649,7 +2752,8 @@
         try {
           const res = await submitGasForm(GAS_PENARIKAN_URL, {
             contentType: "application/x-www-form-urlencoded;charset=UTF-8",
-            body: formData.toString()
+            body: formData.toString(),
+            opaqueLegacy: true
           });
           setHasSubmitted(true);
           showToast(
@@ -2807,22 +2911,65 @@
                     )}
                   </div>
                 </div>
-                <div className={`border-2 border-dashed rounded-2xl bg-gp-input p-4 h-[170px] flex flex-col items-center justify-center gap-2 ${errors.foto ? "border-red-400" : "border-white/15"}`}>
-                  {foto ? (
+                <div className={`border-2 border-dashed rounded-2xl bg-gp-input p-4 min-h-[170px] flex flex-col items-center justify-center gap-2.5 ${errors.foto ? "border-red-400" : foto ? "border-emerald-400/60" : "border-white/15"}`}>
+                  {isProcessingFoto ? (
+                    <div className="flex flex-col items-center gap-2 text-gp-sub">
+                      <Icon name="loader" className="w-6 h-6 text-gp-cyan animate-spin" />
+                      <span className="text-[12px] font-semibold">Memproses &amp; mengompresi foto...</span>
+                    </div>
+                  ) : foto ? (
                     <>
-                      <img src={foto} alt="Pratinjau foto identitas" className="max-h-28 rounded-xl border border-white/15 object-contain" />
-                      <label className="text-[12px] font-bold text-gp-cyan hover:underline cursor-pointer">
-                        Ganti / Ambil Foto Baru
-                        <input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" className="hidden" onChange={handleUploadFoto} />
-                      </label>
+                      <img src={foto} alt="Pratinjau foto identitas" className="max-h-24 rounded-xl border border-white/15 object-contain" />
+                      <div className="flex flex-wrap items-center justify-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => fileGalleryRef.current?.click()}
+                          className="text-[11.5px] font-bold text-gp-cyan bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 px-2.5 py-1 rounded-full transition"
+                        >
+                          Pilih Galeri
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => fileCameraRef.current?.click()}
+                          className="text-[11.5px] font-bold text-slate-200 bg-gp-tile hover:bg-[#2F3944] border border-white/15 px-2.5 py-1 rounded-full transition"
+                        >
+                          Kamera
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setFoto(null)}
+                          className="text-[11.5px] font-bold text-red-300 hover:underline px-1.5 py-1"
+                        >
+                          Hapus
+                        </button>
+                      </div>
                     </>
                   ) : (
-                    <label className="cursor-pointer text-center flex flex-col items-center gap-1.5 text-gp-sub hover:text-white">
-                      <Icon name="camera" className="w-6 h-6" />
-                      <span className="text-[12.5px] font-semibold underline">Pilih atau Ambil Foto (Maks. 5 MB)</span>
-                      <input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" className="hidden" onChange={handleUploadFoto} />
-                    </label>
+                    <div className="flex flex-col items-center gap-2.5 text-center">
+                      <Icon name="camera" className="w-6 h-6 text-gp-sub" />
+                      <p className="text-[12px] text-gp-sub">Pilih foto dari galeri atau ambil langsung dari kamera</p>
+                      <div className="flex flex-wrap items-center justify-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => fileGalleryRef.current?.click()}
+                          className="text-[12px] font-bold text-gp-cyan bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 transition"
+                        >
+                          <Icon name="upload" className="w-3.5 h-3.5" />
+                          <span>Pilih Galeri / File</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => fileCameraRef.current?.click()}
+                          className="text-[12px] font-bold text-white bg-gp-tile hover:bg-[#2F3944] border border-white/15 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 transition"
+                        >
+                          <Icon name="camera" className="w-3.5 h-3.5" />
+                          <span>Ambil Kamera</span>
+                        </button>
+                      </div>
+                    </div>
                   )}
+                  <input ref={fileGalleryRef} type="file" accept="image/*" className="hidden" onChange={handleUploadFoto} />
+                  <input ref={fileCameraRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={handleUploadFoto} />
                 </div>
                 {errors.foto && <p className="mt-1 text-[12px] font-medium text-red-400" role="alert">{errors.foto}</p>}
               </div>
@@ -2831,7 +2978,7 @@
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || isProcessingFoto}
                 className="flex-1 h-12 rounded-full btn-gp-blue disabled:opacity-60 font-bold text-[14px] flex items-center justify-center gap-2"
               >
                 {isSubmitting ? <><Icon name="loader" className="w-4 h-4 animate-spin" /> Menyimpan...</> : <><Icon name="printer" className="w-4 h-4" /> Simpan &amp; Cetak Formulir</>}
@@ -2848,6 +2995,13 @@
                   <Icon name="printer" className="w-4 h-4" /> Cetak Ulang
                 </button>
               )}
+              <button
+                type="button"
+                onClick={handleReset}
+                className="h-12 px-5 rounded-full border border-white/15 bg-gp-tile hover:bg-[#2F3944] text-gp-sub hover:text-white font-semibold text-[13.5px] transition"
+              >
+                Reset
+              </button>
             </div>
           </form>
         </div>
@@ -3113,7 +3267,8 @@
         try {
           const res = await submitGasForm(GAS_PINJAMAN_URL, {
             contentType: "text/plain;charset=utf-8",
-            body: JSON.stringify(buildGasPayload())
+            body: JSON.stringify(buildGasPayload()),
+            opaqueLegacy: true
           });
           setHasSubmitted(true);
           setSubmitMeta({ open: true, verified: res.verified });
@@ -3667,6 +3822,13 @@
       const [revealKtp, setRevealKtp] = useState(false);
 
       useEffect(() => { if (initialTab) setActiveTab(initialTab); }, [initialTab]);
+      useEffect(() => {
+        setFormData(prev => ({
+          ...prev,
+          hasFoto: Boolean(session.userData?.hasFoto),
+          hasKTP: Boolean(session.userData?.hasKTP)
+        }));
+      }, [session.userData?.hasFoto, session.userData?.hasKTP]);
 
       const isStandardBank = BANK_OPTIONS.slice(0, -1).some(b => b.toLowerCase() === (formData.NamaBank || "").trim().toLowerCase());
       const [bankSelect, setBankSelect] = useState(() => {
@@ -3748,8 +3910,8 @@
       };
 
       const handleFileUpload = async (e, fileType) => {
-        const file = e.target.files?.[0];
-        e.target.value = "";
+        const inputEl = e.target;
+        const file = inputEl.files?.[0];
         if (!file) return;
 
         setUploading(prev => ({ ...prev, [fileType]: true }));
@@ -3776,6 +3938,7 @@
           showToast(err.message || `Gagal mengunggah ${fileType}.`, "error");
         } finally {
           setUploading(prev => ({ ...prev, [fileType]: false }));
+          if (inputEl) inputEl.value = "";
         }
       };
 
@@ -3964,7 +4127,7 @@
                     <Icon name="upload" className="w-4 h-4" />
                     <span>{uploading.Foto ? "Mengunggah..." : formData.hasFoto ? "Ganti Foto Profil" : "Unggah Foto Profil"}</span>
                   </button>
-                  <input ref={fotoInputRef} type="file" className="hidden" accept="image/jpeg,image/png,image/webp" onChange={e => handleFileUpload(e, "Foto")} />
+                  <input ref={fotoInputRef} type="file" className="hidden" accept="image/*" onChange={e => handleFileUpload(e, "Foto")} />
                 </div>
 
                 <div className="gp-surface rounded-[24px] p-5 flex flex-col justify-between">
@@ -4033,7 +4196,7 @@
                       <span>{uploading.KTP ? "Mengunggah..." : "Unggah Foto KTP"}</span>
                     </button>
                   )}
-                  <input ref={ktpInputRef} type="file" className="hidden" accept="image/jpeg,image/png,image/webp" onChange={e => handleFileUpload(e, "KTP")} />
+                  <input ref={ktpInputRef} type="file" className="hidden" accept="image/*" onChange={e => handleFileUpload(e, "KTP")} />
                 </div>
               </div>
             </div>
@@ -4707,7 +4870,7 @@
             NoAnggota: sess.userData.NoAnggota,
             fileType
           });
-          if (res.code === "UNAUTHORIZED") { handleSessionExpired(res.message); return null; }
+          if (res.code === "UNAUTHORIZED") { handleSessionExpired(res.message); return false; }
           if (res.status === "success" && res.dataUrl) {
             setData(res.dataUrl);
             return res.dataUrl;
